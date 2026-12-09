@@ -1,0 +1,249 @@
+{
+  "marcas": {
+    "1K": {
+      "mejor_de_las_actividades": {
+        "distancia": "1K",
+        "tiempo": "3:58",
+        "segundos": 238.0,
+        "ritmo": "3:58",
+        "fecha": "2027-01-10",
+        "actividad": "Carrera",
+        "id": "Carrera",
+        "desde_km": 1
+      },
+      "entran_en_top3": [
+        {
+          "distancia": "1K",
+          "tiempo": "3:58",
+          "segundos": 238.0,
+          "ritmo": "3:58",
+          "fecha": "2027-01-10",
+          "actividad": "Carrera",
+          "id": "Carrera",
+          "desde_km": 1,
+          "puesto": 1
+        },
+        {
+          "distancia": "1K",
+          "tiempo": "5:22",
+          "segundos": 322.0,
+          "ritmo": "5:22",
+          "fecha": "2027-01-10",
+          "actividad": "Tirada",
+          "id": "Tirada",
+          "desde_km": 1,
+          "puesto": 2
+        }
+      ],
+      "top3_resultante": [
+        {
+          "tiempo": "3:58",
+          "ritmo": "3:58",
+          "fecha": "2027-01-10",
+          "actividad": "Carrera",
+          "puesto": 1
+        },
+        {
+          "tiempo": "5:22",
+          "ritmo": "5:22",
+          "fecha": "2027-01-10",
+          "actividad": "Tirada",
+          "puesto": 2
+        }
+      ]
+    },
+    "5K": {
+      "mejor_de_las_actividades": {
+        "distancia": "5K",
+        "tiempo": "20:12",
+        "segundos": 1212.0,
+        "ritmo": "4:02",
+        "fecha": "2027-01-10",
+        "actividad": "Carrera",
+        "id": "Carrera",
+        "desde_km": 0
+      },
+      "entran_en_top3": [
+        {
+          "distancia": "5K",
+          "tiempo": "20:12",
+          "segundos": 1212.0,
+          "ritmo": "4:02",
+          "fecha": "2027-01-10",
+          "actividad": "Carrera",
+          "id": "Carrera",
+          "desde_km": 0,
+          "puesto": 2
+        },
+        {
+          "distancia": "5K",
+          "tiempo": "27:00",
+          "segundos": 1620.0,
+          "ritmo": "5:24",
+          "fecha": "2027-01-10",
+          "actividad": "Tirada",
+          "id": "Tirada",
+          "desde_km": 9,
+          "puesto": 3
+        }
+      ],
+      "top3_resultante": [
+        {
+          "tiempo": "20:00",
+          "ritmo": null,
+          "fecha": null,
+          "actividad": "Vieja",
+          "puesto": 1
+        },
+        {
+          "tiempo": "20:12",
+          "ritmo": "4:02",
+          "fecha": "2027-01-10",
+          "actividad": "Carrera",
+          "puesto": 2
+        },
+        {
+          "tiempo": "27:00",
+          "ritmo": "5:24",
+          "fecha": "2027-01-10",
+          "actividad": "Tirada",
+          "puesto": 3
+        }
+      ]
+    },
+    "10K": {
+      "mejor_de_las_actividades": {
+        "distancia": "10K",
+        "tiempo": "40:42",
+        "segundos": 2442.0,
+        "ritmo": "4:04",
+        "fecha": "2027-01-10",
+        "actividad": "Carrera",
+        "id": "Carrera",
+        "desde_km": 0
+      },
+      "entran_en_top3": [
+        {
+          "distancia": "10K",
+          "tiempo": "40:42",
+          "segundos": 2442.0,
+          "ritmo": "4:04",
+          "fecha": "2027-01-10",
+          "actividad": "Carrera",
+          "id": "Carrera",
+          "desde_km": 0,
+          "puesto": 1
+        },
+        {
+          "distancia": "10K",
+          "tiempo": "54:22",
+          "segundos": 3262.0,
+          "ritmo": "5:26",
+          "fecha": "2027-01-10",
+          "actividad": "Tirada",
+          "id": "Tirada",
+          "desde_km": 4,
+          "puesto": 3
+        }
+      ],
+      "top3_resultante": [
+        {
+          "tiempo": "40:42",
+          "ritmo": "4:04",
+          "fecha": "2027-01-10",
+          "actividad": "Carrera",
+          "puesto": 1
+        },
+        {
+          "tiempo": "42:00",
+          "ritmo": null,
+          "fecha": null,
+          "actividad": "Vieja2",
+          "puesto": 2
+        },
+        {
+          "tiempo": "54:22",
+          "ritmo": "5:26",
+          "fecha": "2027-01-10",
+          "actividad": "Tirada",
+          "puesto": 3
+        }
+      ]
+    },
+    "15K": {
+      "mejor_de_las_actividades": {
+        "distancia": "15K",
+        "tiempo": "1:21:55",
+        "segundos": 4915.0,
+        "ritmo": "5:28",
+        "fecha": "2027-01-10",
+        "actividad": "Tirada",
+        "id": "Tirada",
+        "desde_km": 1
+      },
+      "entran_en_top3": [
+        {
+          "distancia": "15K",
+          "tiempo": "1:21:55",
+          "segundos": 4915.0,
+          "ritmo": "5:28",
+          "fecha": "2027-01-10",
+          "actividad": "Tirada",
+          "id": "Tirada",
+          "desde_km": 1,
+          "puesto": 1
+        }
+      ],
+      "top3_resultante": [
+        {
+          "tiempo": "1:21:55",
+          "ritmo": "5:28",
+          "fecha": "2027-01-10",
+          "actividad": "Tirada",
+          "puesto": 1
+        }
+      ]
+    },
+    "21K": {
+      "mejor_de_las_actividades": {
+        "distancia": "21K",
+        "tiempo": "1:55:44",
+        "segundos": 6944.1,
+        "ritmo": "5:29",
+        "fecha": "2027-01-10",
+        "actividad": "Tirada",
+        "id": "Tirada",
+        "desde_km": 0
+      },
+      "entran_en_top3": [
+        {
+          "distancia": "21K",
+          "tiempo": "1:55:44",
+          "segundos": 6944.1,
+          "ritmo": "5:29",
+          "fecha": "2027-01-10",
+          "actividad": "Tirada",
+          "id": "Tirada",
+          "desde_km": 0,
+          "puesto": 1
+        }
+      ],
+      "top3_resultante": [
+        {
+          "tiempo": "1:55:44",
+          "ritmo": "5:29",
+          "fecha": "2027-01-10",
+          "actividad": "Tirada",
+          "puesto": 1
+        }
+      ]
+    },
+    "42K": {
+      "mejor_de_las_actividades": null,
+      "entran_en_top3": [],
+      "top3_resultante": []
+    }
+  },
+  "avisos": [],
+  "nota": "Plata, bronce y 15K salen de ventanas de km completos; el oro de 1K a 42K debe contrastarse con get_best_efforts periodo all."
+}

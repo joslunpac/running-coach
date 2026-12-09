@@ -1,0 +1,124 @@
+{
+  "desde": "2027-01-04",
+  "hasta": "2027-01-10",
+  "filas": [
+    {
+      "fecha": "2027-01-04",
+      "planificado": null,
+      "real": [],
+      "estado": "Sin sesión ni nota",
+      "nota": null
+    },
+    {
+      "fecha": "2027-01-05",
+      "planificado": {
+        "nombre": "Rodaje fácil",
+        "familia": "carrera",
+        "km": 8.0,
+        "origen_km": "pasos",
+        "categoria": "WORKOUT"
+      },
+      "real": [
+        {
+          "nombre": "Rodaje",
+          "familia": "carrera",
+          "km": 8.1,
+          "id": "a1",
+          "tipo": "Run",
+          "ritmo": "5:58",
+          "fc_media": 140,
+          "zapatillas": "Modelo A"
+        }
+      ],
+      "estado": "Completada"
+    },
+    {
+      "fecha": "2027-01-06",
+      "planificado": {
+        "nombre": "Tren inferior A",
+        "familia": "fuerza",
+        "km": null,
+        "origen_km": "",
+        "categoria": "WORKOUT"
+      },
+      "real": [
+        {
+          "nombre": "Fuerza",
+          "familia": "fuerza",
+          "km": 0.0,
+          "id": "a2",
+          "tipo": "WeightTraining",
+          "ritmo": null,
+          "fc_media": null,
+          "zapatillas": null
+        }
+      ],
+      "estado": "Completada"
+    },
+    {
+      "fecha": "2027-01-07",
+      "planificado": {
+        "nombre": "Tempo",
+        "familia": "carrera",
+        "km": 11.0,
+        "origen_km": "pasos",
+        "categoria": "WORKOUT"
+      },
+      "real": [],
+      "estado": "Movida (2027-01-09)"
+    },
+    {
+      "fecha": "2027-01-08",
+      "planificado": null,
+      "real": [],
+      "estado": "Descanso",
+      "nota": "[RC] Descanso"
+    },
+    {
+      "fecha": "2027-01-09",
+      "planificado": null,
+      "real": [
+        {
+          "nombre": "Tempo",
+          "familia": "carrera",
+          "km": 11.4,
+          "id": "a3",
+          "tipo": "Run",
+          "ritmo": "4:32",
+          "fc_media": 158,
+          "zapatillas": "Modelo B"
+        }
+      ],
+      "estado": "Movida desde 2027-01-07"
+    },
+    {
+      "fecha": "2027-01-10",
+      "planificado": {
+        "nombre": "Carrera de ejemplo 10 kilómetros",
+        "familia": "carrera",
+        "km": 12.0,
+        "origen_km": "texto de la carrera",
+        "categoria": "RACE_C"
+      },
+      "real": [
+        {
+          "nombre": "Carrera",
+          "familia": "carrera",
+          "km": 10.05,
+          "id": "a4",
+          "tipo": "Run",
+          "ritmo": "4:04",
+          "fc_media": 170,
+          "zapatillas": "Modelo B"
+        }
+      ],
+      "estado": "Completada"
+    }
+  ],
+  "km_planificados": 31.0,
+  "km_reales": 29.55,
+  "diferencia_km": -1.45,
+  "avisos": [
+    "Días sin sesión ni nota de descanso: 2027-01-04"
+  ]
+}

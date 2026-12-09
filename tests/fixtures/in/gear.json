@@ -1,0 +1,1 @@
+[{"name": "Modelo A", "type": "Shoes", "retired": false, "distance_km": 420.5, "activities": 60, "reminders": [{"name": "Cambio", "limits": {"distance_km": 700}}]}, {"name": "Modelo B", "type": "Shoes", "retired": false, "distance_km": 180, "activities": 20, "reminders": []}]

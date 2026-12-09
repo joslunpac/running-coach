@@ -1,0 +1,17 @@
+{
+  "desde": "2027-01-04",
+  "hasta": "2027-01-10",
+  "zapatillas": [
+    {
+      "par": "Modelo B",
+      "km": 21.45,
+      "actividades": 2
+    },
+    {
+      "par": "Modelo A",
+      "km": 8.1,
+      "actividades": 1
+    }
+  ],
+  "nota": "Km del rango según las actividades; el total acumulado de cada par es el de get_gear."
+}

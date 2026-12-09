@@ -1,0 +1,6 @@
+.datos-personales
+__pycache__/
+*.pyc
+dist/
+*.plugin
+.DS_Store

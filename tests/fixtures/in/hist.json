@@ -1,0 +1,44 @@
+[
+ {
+  "id": "a1",
+  "date": "2027-01-05T19:00:00",
+  "name": "Rodaje",
+  "type": "Run",
+  "distance_km": 8.1,
+  "moving_time_seconds": 2900,
+  "average_pace": "5:58",
+  "average_hr": 140,
+  "gear_name": "Modelo A"
+ },
+ {
+  "id": "a2",
+  "date": "2027-01-06T19:00:00",
+  "name": "Fuerza",
+  "type": "WeightTraining",
+  "distance_km": 0,
+  "moving_time_seconds": 4000,
+  "gear_name": null
+ },
+ {
+  "id": "a3",
+  "date": "2027-01-09T09:00:00",
+  "name": "Tempo",
+  "type": "Run",
+  "distance_km": 11.4,
+  "moving_time_seconds": 3100,
+  "average_pace": "4:32",
+  "average_hr": 158,
+  "gear_name": "Modelo B"
+ },
+ {
+  "id": "a4",
+  "date": "2027-01-10T09:00:00",
+  "name": "Carrera",
+  "type": "Run",
+  "distance_km": 10.05,
+  "moving_time_seconds": 2450,
+  "average_pace": "4:04",
+  "average_hr": 170,
+  "gear_name": "Modelo B"
+ }
+]

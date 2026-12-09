@@ -1,0 +1,36 @@
+{
+  "duracion_min": 95,
+  "gph_objetivo": 45.0,
+  "gramos_totales": 75.0,
+  "gph_real": 47.6,
+  "tomas": [
+    {
+      "n": 1,
+      "minuto": 45,
+      "producto": "Gel A",
+      "gramos": 25.0,
+      "km_aprox": 10.0,
+      "puesto_km": 10.0
+    },
+    {
+      "n": 2,
+      "minuto": 55,
+      "producto": "Gel A",
+      "gramos": 25.0,
+      "km_aprox": 12.2,
+      "puesto_km": null,
+      "entre_puestos": true
+    },
+    {
+      "n": 3,
+      "minuto": 67,
+      "producto": "Gel A",
+      "gramos": 25.0,
+      "km_aprox": 15.0,
+      "puesto_km": 15.0
+    }
+  ],
+  "agua_por_toma_ml": "150-250 (cada gel no isotónico)",
+  "aviso": null,
+  "nota": "Cada toma se acerca al puesto de agua libre más cercano dentro de media separación; revisar que la última quede al menos 20 minutos antes del final."
+}

@@ -1,0 +1,23 @@
+{
+  "objetivo_km": 42.195,
+  "exponente": 1.06,
+  "predicciones": [
+    {
+      "referencia": "10 km en 40:34",
+      "prediccion": "3:06:37",
+      "ritmo": "4:25",
+      "segundos": 11197
+    },
+    {
+      "referencia": "21.0975 km en 1:36:00",
+      "prediccion": "3:20:09",
+      "ritmo": "4:45",
+      "segundos": 12009
+    }
+  ],
+  "rango": {
+    "rapido": "3:06:37",
+    "lento": "3:20:09"
+  },
+  "nota": "Riegel es más fiable cuanto más cerca está la distancia de referencia; en maratón suele quedarse corto con poco volumen."
+}

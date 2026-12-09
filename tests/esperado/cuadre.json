@@ -1,0 +1,27 @@
+{
+  "sesiones": [
+    {
+      "fecha": "2027-01-05",
+      "nombre": "Rodaje fácil",
+      "km": 8.0,
+      "origen": "pasos"
+    },
+    {
+      "fecha": "2027-01-07",
+      "nombre": "Tempo",
+      "km": 11.0,
+      "origen": "pasos"
+    },
+    {
+      "fecha": "2027-01-10",
+      "nombre": "Carrera de ejemplo 10 kilómetros",
+      "km": 12.0,
+      "origen": "texto de la carrera"
+    }
+  ],
+  "total_km": 31.0,
+  "objetivo_km": 30.0,
+  "diferencia_km": 1.0,
+  "cuadra": false,
+  "avisos": []
+}

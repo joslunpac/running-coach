@@ -1,0 +1,9 @@
+{
+  "name": "running-coach",
+  "version": "3.0.0",
+  "description": "Entrenador de running basado en datos reales de Intervals.icu: diseña y audita el plan hasta tu carrera objetivo, propone cada semana, analiza, prepara carreras y mantiene un dashboard de pared.",
+  "author": {
+    "name": "Running Coach"
+  },
+  "keywords": ["running", "intervals.icu", "entrenamiento", "maraton"]
+}

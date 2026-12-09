@@ -1,0 +1,164 @@
+[
+ {
+  "days": {
+   "2027-01-05": 8.1,
+   "2027-01-09": 11.4,
+   "2027-01-10": 10.1
+  },
+  "fitnessPoint": {
+   "d": "2027-01-10",
+   "v": 51
+  },
+  "meta": {
+   "cardHash": {
+    "2027-01-10": "6afea027cf6e"
+   },
+   "inHash": "2d28c5279440"
+  },
+  "recentAdd": [
+   {
+    "date": "2027-01-05",
+    "hr": 140,
+    "km": 8.1,
+    "name": "Rodaje",
+    "pace": "5:58",
+    "place": ""
+   },
+   {
+    "date": "2027-01-09",
+    "hr": 158,
+    "km": 11.4,
+    "name": "Tempo",
+    "pace": "4:32",
+    "place": ""
+   },
+   {
+    "date": "2027-01-10",
+    "hr": 170,
+    "km": 10.05,
+    "name": "Carrera",
+    "pace": "4:04",
+    "place": ""
+   }
+  ],
+  "set": {
+   "fitness": {
+    "detail": "Carga y descanso compensados: zona de entrenamiento productivo",
+    "label": "Equilibrado"
+   },
+   "week": {
+    "days": [
+     {
+      "date": "2027-01-04",
+      "done": null,
+      "kind": "rest",
+      "km": null,
+      "min": null,
+      "name": "Descanso",
+      "shoe": null
+     },
+     {
+      "date": "2027-01-05",
+      "done": {
+       "km": 8.1,
+       "pace": "5:58"
+      },
+      "kind": "run",
+      "km": 8.0,
+      "min": null,
+      "name": "Rodaje fácil",
+      "shoe": "Modelo A"
+     },
+     {
+      "date": "2027-01-06",
+      "done": null,
+      "kind": "gym",
+      "km": null,
+      "min": null,
+      "name": "Tren inferior A",
+      "shoe": null
+     },
+     {
+      "date": "2027-01-07",
+      "done": null,
+      "kind": "quality",
+      "km": 11.0,
+      "min": null,
+      "name": "Tempo",
+      "shoe": "Modelo B"
+     },
+     {
+      "date": "2027-01-08",
+      "done": null,
+      "kind": "rest",
+      "km": null,
+      "min": null,
+      "name": "Descanso",
+      "shoe": null
+     },
+     {
+      "date": "2027-01-09",
+      "done": {
+       "km": 11.4,
+       "pace": "4:32"
+      },
+      "kind": "rest",
+      "km": null,
+      "min": null,
+      "name": "Descanso",
+      "shoe": null
+     },
+     {
+      "cat": "C",
+      "date": "2027-01-10",
+      "done": {
+       "km": 10.1,
+       "pace": "4:04"
+      },
+      "kind": "race",
+      "km": 12.0,
+      "min": null,
+      "name": "Carrera de ejemplo 10 kilómetros",
+      "shoe": "Modelo B"
+     }
+    ],
+    "target": null
+   }
+  },
+  "shoesKm": {
+   "Modelo A": {
+    "km": 420.5,
+    "max": 700,
+    "runs": 60
+   },
+   "Modelo B": {
+    "km": 180,
+    "runs": 20
+   }
+  },
+  "weekStats": {
+   "easy": null,
+   "gym": [
+    1,
+    1
+   ],
+   "long": 11.4,
+   "mon": "2027-01-04",
+   "ses": [
+    2,
+    3
+   ]
+  }
+ },
+ {
+  "cambios": true,
+  "fichas_pendientes": [
+   "2027-01-10"
+  ],
+  "semana": {
+   "hecho": 29.6,
+   "objetivo": null
+  },
+  "semanal": true
+ }
+]

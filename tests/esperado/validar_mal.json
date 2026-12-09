@@ -1,0 +1,10 @@
+{
+  "tipo": "sesion",
+  "valido": false,
+  "errores": [
+    "línea 1: unidad abreviada '60 km': escribirla con todas las letras"
+  ],
+  "avisos": [
+    "posible lenguaje de cambio o corrección: 'en lugar de lo previsto'"
+  ]
+}
