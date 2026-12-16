@@ -168,7 +168,8 @@ constan los km previos al plan, decir que el total real puede ser mayor.
 **Marcas personales** (una línea, solo si hay)
 
 Si alguna actividad del rango entra en el top 3 de su distancia en "Marcas
-personales" del Perfil (método del bloque de la plantilla, con `rc.py marcas`),
+personales" del Perfil (método del bloque de la plantilla, con `rc.py marcas`;
+basta la estimación por kilómetros, sin afinar),
 se menciona con su
 tiempo y su puesto. No se registra: lo propone `/siguiente-semana`.
 

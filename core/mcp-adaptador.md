@@ -21,6 +21,7 @@ está encendido y la app abierta.
 | Salud | `get_wellness` | Sin los campos excluidos por el Perfil |
 | Distribución por zonas | `get_training_summary` | |
 | Mejores esfuerzos | `get_best_efforts` | Periodo `all` para el oro de las marcas |
+| Tramo por metros | `get_interval_intensity_stats` | `range_basis` `distance`, `metric` `pace` y hasta 30 rangos: tiempo exacto de un tramo para las marcas (`rc.py tramo`) |
 | Material (zapatillas) | `get_gear` | Km totales y recordatorios de desgaste |
 
 ## Escritura (siempre con aprobación y con las reglas de escritura)

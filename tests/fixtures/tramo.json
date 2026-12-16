@@ -1,0 +1,36 @@
+{
+ "activity_id": "i1",
+ "range_basis": "distance",
+ "intervals": [
+  {
+   "range_number": 1,
+   "start_m": 0,
+   "end_m": 5000,
+   "duration_seconds": 1300
+  },
+  {
+   "range_number": 2,
+   "start_m": 75,
+   "end_m": 5075,
+   "duration_seconds": 1297
+  },
+  {
+   "range_number": 3,
+   "start_m": 150,
+   "end_m": 5150,
+   "duration_seconds": 1294
+  },
+  {
+   "range_number": 4,
+   "start_m": 225,
+   "end_m": 5225,
+   "duration_seconds": 1296
+  },
+  {
+   "range_number": 5,
+   "start_m": 300,
+   "end_m": 5300,
+   "duration_seconds": 1298
+  }
+ ]
+}

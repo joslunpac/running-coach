@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "title": "Mejores marcas de prueba",
+  "records": [
+    {
+      "key": "42K",
+      "label": "Maratón",
+      "time": null,
+      "date": null,
+      "activity": null
+    },
+    {
+      "key": "21K",
+      "label": "Media Maratón",
+      "time": "01:39:59",
+      "date": "2026-12-01",
+      "activity": "Media de prueba"
+    },
+    {
+      "key": "15K",
+      "label": "15 KM",
+      "time": "01:08:00",
+      "date": "2026-12-01",
+      "activity": "Tirada"
+    },
+    {
+      "key": "10K",
+      "label": "10 KM",
+      "time": "00:44:05",
+      "date": "2027-01-10",
+      "activity": "Carrera de prueba"
+    },
+    {
+      "key": "5K",
+      "label": "5 KM",
+      "time": "00:21:30",
+      "date": "2027-01-10",
+      "activity": "Carrera de prueba"
+    }
+  ]
+}

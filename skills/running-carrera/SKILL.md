@@ -189,7 +189,7 @@ Intervals.icu?"
    sin molestias con una cantidad nueva, proponer subir la tolerancia probada del
    Perfil.
 5. **Marcas personales**: con el método del bloque "Marcas personales" de la
-   plantilla y `rc.py marcas`, si la carrera entra en el top 3 de alguna distancia. Si entra, se
+   plantilla (por metros, con `rc.py marcas` y `rc.py tramo`), si la carrera entra en el top 3 de alguna distancia. Si entra, se
    celebra y se propone registrarla.
 6. **Lecciones**: dos o tres, concretas y aplicables a la próxima carrera o a la
    carrera A (ritmo de salida, tomas, calentamiento, zapatillas, gestión del
@@ -205,7 +205,10 @@ Propuestas de escritura, todas opcionales y con aprobación:
 - **Marcas** en el Perfil (cambio menor). Se reordena la tabla de esa distancia,
   pero **no** se mueve "Revisadas hasta": eso lo hace `/siguiente-semana` al
   revisar la semana completa, y no vuelve a proponer una actividad que ya esté en
-  la tabla.
+  la tabla. Si la marca registrada es la nueva mejor (puesto 1) de 42K, 21K, 15K,
+  10K o 5K, se actualiza después el Tablero de marcas con `running-actualizar-tablero` (apartado "Actualizar"), si
+  la sección "Dashboard" del Perfil tiene la línea "Tablero de marcas". No pide
+  permiso: no escribe en Intervals.icu.
 - **Tolerancia probada** en el Perfil, si subió.
 - **Comentario en la actividad** (`add_activity_comment`) con el resumen y las
   lecciones, para tenerlo en Intervals.icu. No se edita la actividad.

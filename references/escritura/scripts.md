@@ -109,17 +109,46 @@ completo puede superar el límite de una lectura.
 ## marcas — mejores tramos y top 3
 
 ```bash
-python3 "$RC" marcas detalles.json [--tabla tabla.json]
+python3 "$RC" marcas detalles.json [--tabla tabla.json] [--carreras carreras.json] [--afinadas afinadas.json]
 ```
 
 `detalles.json`: una lista con la salida de `get_activity_detail` (con
 `distance_splits`) de cada actividad candidata. `tabla.json`: la tabla de marcas
 del Perfil como lista de `{"distancia", "puesto", "tiempo", "actividad"}`.
-Calcula la mejor ventana de kilómetros completos consecutivos en 1, 5, 10, 15,
-21 y 42 kilómetros (con la fracción final al ritmo de la ventana), con los
-segundos de cada parcial y no con el texto del ritmo. Devuelve qué entra en el
-top 3, sin repetir actividad. El oro se contrasta con `get_best_efforts`
-periodo `all`, como fija la plantilla.
+`carreras.json`: la salida de `get_events` categoría RACE del periodo; cada
+carrera da su nombre a la actividad de ese día (si hay varias, a la de distancia
+más próxima). `afinadas.json`: `[{"id", "distancia", "tiempo"}]` con los tiempos
+medidos por metros con `tramo`.
+
+Estima la mejor ventana de kilómetros completos en 1, 5, 10, 15, 21 y 42 km y
+devuelve el top 3 sin repetir actividad. En `a_afinar` lista las estimaciones
+que pueden entrar (hasta un 2 % peores que el tercer puesto) con los `rangos`
+para medirlas por metros. Las afinadas llevan `metodo: "metros"`. El oro de 1K,
+5K, 10K, 21K y 42K se contrasta con `get_best_efforts` periodo `all`.
+
+## tramo — mejor tramo por metros
+
+```bash
+python3 "$RC" tramo stats.json --distancia 15K
+```
+
+`stats.json`: la salida de `get_interval_intensity_stats` con `range_basis`
+`distance`, `metric` `pace` y los `rangos` de `a_afinar` (o los de `afinar`).
+Devuelve el tramo más rápido (`tiempo`, `ritmo`, `inicio_m`) y, si el barrido
+iba de más de 10 en 10 metros, `afinar`: los rangos de una segunda llamada
+alrededor del mejor inicio. Con la segunda pasada el tiempo queda al segundo,
+como Strava.
+
+## tablero — datos del Tablero de marcas
+
+```bash
+python3 "$RC" tablero marcas.txt [--titulo "Mejores marcas"] > data.json
+```
+
+`marcas.txt`: la salida de `perfil --seccion "Marcas personales"`. Toma el
+puesto 1 de 42K, 21K, 15K, 10K y 5K con su fecha y su actividad y escribe el
+`data.json` del Tablero (tiempos en hh:mm:ss; una distancia sin marca, con
+valores nulos).
 
 ## riegel — predicción de tiempos
 

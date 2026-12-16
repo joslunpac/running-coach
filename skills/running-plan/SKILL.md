@@ -90,8 +90,8 @@ reciente, ritmo y FC de umbral (con su fecha de vigencia si el MCP la da), zonas
 de ritmo y FC con sus horquillas, FC máxima y en reposo, peso y estatura,
 métricas de salud y fatiga disponibles, historial reciente relevante y mejores
 marcas personales: los 3 mejores tiempos en 1K, 5K, 10K, 15K, 21K y 42K con su
-fecha y su actividad, con el método del bloque "Marcas personales" de la
-plantilla del Perfil (si el Perfil anterior ya las tiene, se parte de ellas y
+fecha y su actividad (o el nombre de la carrera), con el método del bloque
+"Marcas personales" de la plantilla del Perfil, por metros (si el Perfil anterior ya las tiene, se parte de ellas y
 solo se revisan las actividades posteriores a su "Revisadas hasta"). Lo que
 no esté, "no disponible".
 
@@ -305,4 +305,8 @@ leen siempre el Perfil de la nota, no este estado.
 
 Si el atleta quiere dashboard y aún no existe, ofrecer crearlo al terminar con
 `running-actualizar-dashboard` (apartado "Crear el dashboard"). Si ya existe, el
-nuevo Perfil conserva su sección "Dashboard" y no se toca nada más.
+nuevo Perfil conserva su sección "Dashboard" y no se toca nada más. Si el Perfil
+nuevo cambia la mejor marca (puesto 1) de 42K, 21K, 15K, 10K o 5K, se actualiza
+el Tablero de marcas con `running-actualizar-tablero` (apartado "Actualizar"), si
+la sección "Dashboard" del Perfil tiene la línea "Tablero de marcas". No pide
+permiso: no escribe en Intervals.icu.
