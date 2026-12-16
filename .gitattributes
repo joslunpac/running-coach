@@ -1,0 +1,6 @@
+# Lo que no va en el zip del plugin (git archive)
+.github/ export-ignore
+tests/ export-ignore
+CLAUDE.md export-ignore
+.gitignore export-ignore
+.gitattributes export-ignore

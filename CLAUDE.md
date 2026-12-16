@@ -1,0 +1,34 @@
+# Running Coach: reglas del repositorio
+
+Marco genérico de entrenamiento de running, distribuido como plugin de Claude.
+Sin datos de ningún atleta: `tests/sin_datos_personales.py` lo comprueba.
+
+## Ramas y PRs
+
+- `main` es la próxima versión. Nunca se hace push directo a `main`.
+- Cada cambio va en su propia rama desde `main` y entra con una PR. El atleta
+  revisa y fusiona en GitHub.
+- Antes de subir, `bash tests/test_scripts.sh` tiene que pasar. La misma prueba
+  corre en cada PR (`.github/workflows/pruebas.yml`).
+- Si un cambio altera la salida de un script, se actualiza su archivo de
+  `tests/esperado/` y se revisa la diferencia.
+
+## Versiones y CHANGELOG
+
+- Versionado semántico: `MAYOR.MENOR.PARCHE`. Parche, correcciones; menor,
+  funciones nuevas compatibles; mayor, cambios que obligan a rehacer el Perfil o
+  cambian el uso de las skills.
+- Cada PR añade su línea a la fila "Sin publicar" de `CHANGELOG.md` y **no** toca
+  la versión de `.claude-plugin/plugin.json`.
+
+## Releases
+
+1. PR "Release X.Y.Z": la fila "Sin publicar" pasa a ser `X.Y.Z` con la fecha,
+   se deja una fila "Sin publicar" vacía y se sube `version` en
+   `.claude-plugin/plugin.json`.
+2. Fusionada esa PR, se publica la release con etiqueta `vX.Y.Z` sobre `main`
+   y, como notas, la fila de esa versión del CHANGELOG.
+3. `.github/workflows/release.yml` pasa las pruebas, comprueba que etiqueta,
+   `plugin.json` y CHANGELOG coinciden y adjunta `running-coach-X.Y.Z.zip`.
+4. El atleta descarga el zip de la release y lo sube a Claude, sustituyendo el
+   plugin anterior. Fusionar en `main` no actualiza el plugin instalado.

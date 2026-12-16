@@ -1,0 +1,37 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  paquete:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pruebas de los scripts
+        run: bash tests/test_scripts.sh
+      - name: Comprobar la versión
+        run: |
+          ETIQUETA="${{ github.event.release.tag_name }}"
+          VERSION=$(python3 -c "import json;print(json.load(open('.claude-plugin/plugin.json'))['version'])")
+          if [ "v$VERSION" != "$ETIQUETA" ]; then
+            echo "La etiqueta $ETIQUETA no coincide con la versión $VERSION de plugin.json"; exit 1
+          fi
+          grep -q "^| $VERSION |" CHANGELOG.md || { echo "Falta la versión $VERSION en CHANGELOG.md"; exit 1; }
+      - name: Empaquetar el plugin
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          git archive --format=zip -o "running-coach-$VERSION.zip" HEAD
+      - name: Adjuntar el zip a la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" running-coach-*.zip --clobber
