@@ -99,6 +99,7 @@ Detalle en `references/03-configuraciones-por-distancia.md`, sección 2.
 | `running-analizar` | `/analizar` | Análisis de solo lectura de un día, semana o rango |
 | `running-carrera` | `/carrera` | Preparación, reajuste, informe y decisión sobre una carrera |
 | `running-actualizar-dashboard` | `/actualizar-dashboard` | Crea y actualiza el Dashboard Running |
+| `running-actualizar-tablero` | `/actualizar-tablero` | Crea y actualiza el Tablero de marcas (monitor vertical) |
 
 | Referencia | Función |
 |---|---|
@@ -191,6 +192,7 @@ marcas personales no hace falta llevarlas: se calculan de tu historial.
 | Después de una carrera, para el informe y las lecciones | `/carrera` |
 | Al apuntarte a una carrera nueva o dudar cómo correr una C | `/carrera` |
 | Crear el dashboard, actualizarlo fuera de hora o cambiar una foto | `/actualizar-dashboard` |
+| Crear o actualizar el Tablero de marcas | `/actualizar-tablero` |
 | Dudas puntuales | Preguntar directamente |
 
 Toda escritura en el calendario requiere una confirmación clara ("sí",

@@ -7,6 +7,8 @@ la salida estandar. Uso detallado en references/escritura/scripts.md del plugin.
 
 Subcomandos:
   marcas    Mejores tramos de 1, 5, 10, 15, 21 y 42 km y comparacion con el top 3.
+  tramo     Mejor tramo por metros (como Strava) de un barrido de rangos de distancia.
+  tablero   data.json del Tablero de marcas desde "Marcas personales" del Perfil.
   cruce     Planificado frente a realizado por fecha (carrera y fuerza), con
             sesiones movidas y notas de descanso.
   zapatillas Kilometros de cada par en un rango.
@@ -123,10 +125,61 @@ def mejor_ventana(spl, km):
     return mejor
 
 
+PASO_BARRIDO = 75      # metros entre inicios en el primer barrido
+MARGEN_BARRIDO = 1000  # metros a cada lado del mejor km completo
+PASO_AFINADO = 10      # metros entre inicios al afinar
+HOLGURA_AFINAR = 1.02  # se afinan las estimaciones hasta un 2 % peores que el 3.er puesto
+
+
+def rangos_barrido(centro_m, dist_m, total_m, paso, margen):
+    """Rangos {start, end} en metros para get_interval_intensity_stats."""
+    tope = int(total_m - dist_m)
+    if tope < 0:
+        return []
+    lo, hi = max(0, int(centro_m - margen)), min(tope, int(centro_m + margen))
+    inicios = list(range(lo, hi + 1, paso))
+    if inicios[-1] != hi:
+        inicios.append(hi)
+    return [{"start": i, "end": int(i + dist_m)} for i in inicios][:30]
+
+
+def nombres_de_carrera(ruta, actividades):
+    """{id de actividad: nombre de la carrera} con los eventos RACE (A, B o C).
+
+    Cada carrera se asigna a la actividad de su mismo día; si ese día hay varias,
+    a la de distancia más próxima a la de la carrera.
+    """
+    if not ruta:
+        return {}
+    por_dia = defaultdict(list)
+    for det in actividades:
+        act = det.get("activity", det)
+        total = num(act.get("distance_km")) or sum(d for d, _ in parciales(det))
+        por_dia[fecha_de(act.get("date", ""))].append((str(act.get("id", "")), total))
+    out = {}
+    for e in lista(cargar(ruta), "data", "eventos", "events"):
+        if not str(e.get("category", "")).upper().startswith("RACE"):
+            continue
+        dia = por_dia.get(fecha_de(e.get("start_date_local", "")), [])
+        if not dia:
+            continue
+        km = num(e.get("distance_km"))
+        if len(dia) > 1 and km is None:
+            continue
+        ident = min(dia, key=lambda x: abs(x[1] - km))[0] if len(dia) > 1 else dia[0][0]
+        out[ident] = e.get("name", "")
+    return out
+
+
 def cmd_marcas(a):
     datos = cargar(a.actividades)
     actividades = lista(datos, "actividades", "activities", "data")
-    filas, avisos_m = [], []
+    carreras = nombres_de_carrera(a.carreras, actividades)
+    afinadas = {}
+    if a.afinadas:
+        for f in lista(cargar(a.afinadas), "afinadas", "data"):
+            afinadas[(str(f.get("id")), f.get("distancia"))] = a_segundos(f["tiempo"])
+    filas, avisos_m, totales = [], [], {}
     for det in actividades:
         act = det.get("activity", det)
         spl = parciales(det)
@@ -135,7 +188,9 @@ def cmd_marcas(a):
         if not any(abs(d - 1.0) < 0.02 for d, _ in spl):
             avisos_m.append(f"{act.get('name')}: parciales que no son de 1 km (¿millas?); sin cálculo")
             continue
-        total_km = sum(d for d, _ in spl)
+        total_km = num(act.get("distance_km")) or sum(d for d, _ in spl)
+        fecha = fecha_de(act.get("date", ""))
+        nombre = carreras.get(str(act.get("id", ""))) or act.get("name", "")
         for etiqueta, km in DIST_MARCAS.items():
             if total_km + 1e-6 < km:
                 continue
@@ -143,21 +198,29 @@ def cmd_marcas(a):
             if not r:
                 continue
             seg, ini = r
-            filas.append({
+            clave = (str(act.get("id", "")), etiqueta)
+            fila = {
                 "distancia": etiqueta,
                 "tiempo": hms(seg),
                 "segundos": round(seg, 1),
                 "ritmo": ritmo(seg / km),
-                "fecha": fecha_de(act.get("date", "")),
-                "actividad": act.get("name", ""),
+                "fecha": fecha,
+                "actividad": nombre,
                 "id": act.get("id", ""),
                 "desde_km": ini,
-            })
+            }
+            if nombre != act.get("name", ""):
+                fila["actividad_intervals"] = act.get("name", "")
+            if clave in afinadas:
+                fila.update(tiempo=hms(afinadas[clave]), segundos=round(afinadas[clave], 1),
+                            ritmo=ritmo(afinadas[clave] / km), metodo="metros")
+            filas.append(fila)
+            totales[clave] = total_km
     tabla = defaultdict(list)
     if a.tabla:
         for f in lista(cargar(a.tabla), "marcas", "data"):
             tabla[f["distancia"]].append(f)
-    resultado = {}
+    resultado, a_afinar = {}, []
     for etiqueta in DIST_MARCAS:
         candidatas = sorted((f for f in filas if f["distancia"] == etiqueta),
                             key=lambda f: f["segundos"])
@@ -165,7 +228,7 @@ def cmd_marcas(a):
         nombres = {f.get("actividad") for f in actuales}
         nuevas = []
         for c in candidatas:
-            if c["actividad"] in nombres:
+            if c["actividad"] in nombres or c.get("actividad_intervals") in nombres:
                 continue
             peores = sorted(actuales, key=lambda f: f["segundos"])
             if len(peores) < 3 or c["segundos"] < peores[-1]["segundos"]:
@@ -181,6 +244,20 @@ def cmd_marcas(a):
             if len(top3) == 3:
                 break
         entran = [f for f in top3 if f in nuevas]
+        # estimaciones por km completos que pueden entrar: se afinan por metros
+        umbral = top3[-1]["segundos"] * HOLGURA_AFINAR if len(top3) == 3 else float("inf")
+        km = DIST_MARCAS[etiqueta]
+        for c in candidatas:
+            if c.get("metodo") == "metros" or c["segundos"] > umbral:
+                continue
+            if c["actividad"] in nombres or c.get("actividad_intervals") in nombres:
+                continue
+            total_m = totales[(str(c["id"]), etiqueta)] * 1000
+            a_afinar.append({
+                "distancia": etiqueta, "id": c["id"], "actividad": c["actividad"],
+                "fecha": c["fecha"], "tiempo_estimado": c["tiempo"],
+                "rangos": rangos_barrido(c["desde_km"] * 1000, km * 1000, total_m,
+                                         PASO_BARRIDO, MARGEN_BARRIDO)})
         resultado[etiqueta] = {
             "mejor_de_las_actividades": candidatas[0] if candidatas else None,
             "entran_en_top3": [dict(f, puesto=top3.index(f) + 1) for f in entran],
@@ -188,9 +265,59 @@ def cmd_marcas(a):
                 {k: f.get(k) for k in ("tiempo", "ritmo", "fecha", "actividad")}
                 | {"puesto": i + 1} for i, f in enumerate(top3)],
         }
-    salida({"marcas": resultado, "avisos": avisos_m,
-            "nota": "Plata, bronce y 15K salen de ventanas de km completos; el oro "
-                    "de 1K a 42K debe contrastarse con get_best_efforts periodo all."})
+    salida({"marcas": resultado, "a_afinar": a_afinar, "avisos": avisos_m,
+            "nota": "Los tiempos sin metodo 'metros' son estimaciones por km completos. "
+                    "Cada entrada de a_afinar se mide con get_interval_intensity_stats "
+                    "(range_basis distance, sus rangos) y `rc.py tramo`; luego se repite "
+                    "marcas con --afinadas. El oro de 1K, 5K, 10K, 21K y 42K se contrasta "
+                    "con get_best_efforts periodo all."})
+
+
+def cmd_tramo(a):
+    datos = cargar(a.stats)
+    tramos = lista(datos, "intervals", "data")
+    km = DIST_MARCAS.get(a.distancia) or num(a.distancia)
+    validos = [t for t in tramos if num(t.get("duration_seconds"))
+               and abs((num(t.get("end_m")) or 0) - (num(t.get("start_m")) or 0) - km * 1000) < 5]
+    if not validos:
+        salida({"error": "sin tramos de esa distancia en la salida"})
+        sys.exit(1)
+    mejor = min(validos, key=lambda t: num(t["duration_seconds"]))
+    inicios = sorted(num(t["start_m"]) for t in validos)
+    paso = min((b - x for x, b in zip(inicios, inicios[1:]) if b > x), default=0)
+    ini = num(mejor["start_m"])
+    seg = num(mejor["duration_seconds"])
+    out = {"distancia": a.distancia, "tiempo": hms(seg), "segundos": seg,
+           "ritmo": ritmo(seg / km), "inicio_m": ini, "fin_m": num(mejor["end_m"]), "afinar": None}
+    if paso > PASO_AFINADO:
+        lo, hi = max(inicios[0], ini - paso), min(inicios[-1], ini + paso)
+        out["afinar"] = [{"start": int(i), "end": int(i + km * 1000)}
+                         for i in range(int(lo), int(hi) + 1, PASO_AFINADO)][:30]
+    salida(out)
+
+
+# ----------------------------------------------------------------------------
+# Tablero de marcas
+# ----------------------------------------------------------------------------
+
+FILAS_TABLERO = [("42K", "Maratón"), ("21K", "Media Maratón"), ("15K", "15 KM"),
+                 ("10K", "10 KM"), ("5K", "5 KM")]
+RE_TIEMPO = re.compile(r"^\d+:\d{2}(:\d{2})?$")
+
+
+def cmd_tablero(a):
+    with open(a.marcas, encoding="utf-8") as f:
+        texto = f.read()
+    oro = {}
+    for linea in texto.splitlines():
+        c = [x.strip() for x in linea.strip().strip("|").split("|")]
+        if len(c) == 6 and c[1] == "1" and RE_TIEMPO.match(c[2]):
+            seg = int(a_segundos(c[2]))
+            oro[c[0]] = {"time": "%02d:%02d:%02d" % (seg // 3600, seg % 3600 // 60, seg % 60),
+                         "date": fecha_de(c[4]), "activity": c[5]}
+    vacio = {"time": None, "date": None, "activity": None}
+    salida({"version": 1, "title": a.titulo,
+            "records": [{"key": k, "label": l, **oro.get(k, vacio)} for k, l in FILAS_TABLERO]})
 
 
 # ----------------------------------------------------------------------------
@@ -719,7 +846,19 @@ def main():
     s = sub.add_parser("marcas", help="mejores tramos y top 3")
     s.add_argument("actividades", help="JSON: lista de salidas de get_activity_detail con distance_splits")
     s.add_argument("--tabla", help="JSON: tabla actual de marcas del Perfil")
+    s.add_argument("--carreras", help="JSON de get_events category RACE: nombre de la carrera del día")
+    s.add_argument("--afinadas", help="JSON: [{id, distancia, tiempo}] medidos por metros con `tramo`")
     s.set_defaults(f=cmd_marcas)
+
+    s = sub.add_parser("tramo", help="mejor tramo por metros de un barrido")
+    s.add_argument("stats", help="JSON de get_interval_intensity_stats con range_basis distance")
+    s.add_argument("--distancia", required=True, help="1K, 5K, 10K, 15K, 21K, 42K o km")
+    s.set_defaults(f=cmd_tramo)
+
+    s = sub.add_parser("tablero", help="data.json del Tablero de marcas")
+    s.add_argument("marcas", help="texto de `perfil --seccion \"Marcas personales\"`")
+    s.add_argument("--titulo", default="Mejores marcas", help="título de la pestaña del navegador")
+    s.set_defaults(f=cmd_tablero)
 
     s = sub.add_parser("cruce", help="planificado frente a realizado")
     s.add_argument("eventos", help="JSON de get_events")

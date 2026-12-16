@@ -244,6 +244,780 @@
       "top3_resultante": []
     }
   },
+  "a_afinar": [
+    {
+      "distancia": "1K",
+      "id": "Carrera",
+      "actividad": "Carrera",
+      "fecha": "2027-01-10",
+      "tiempo_estimado": "3:58",
+      "rangos": [
+        {
+          "start": 0,
+          "end": 1000
+        },
+        {
+          "start": 75,
+          "end": 1075
+        },
+        {
+          "start": 150,
+          "end": 1150
+        },
+        {
+          "start": 225,
+          "end": 1225
+        },
+        {
+          "start": 300,
+          "end": 1300
+        },
+        {
+          "start": 375,
+          "end": 1375
+        },
+        {
+          "start": 450,
+          "end": 1450
+        },
+        {
+          "start": 525,
+          "end": 1525
+        },
+        {
+          "start": 600,
+          "end": 1600
+        },
+        {
+          "start": 675,
+          "end": 1675
+        },
+        {
+          "start": 750,
+          "end": 1750
+        },
+        {
+          "start": 825,
+          "end": 1825
+        },
+        {
+          "start": 900,
+          "end": 1900
+        },
+        {
+          "start": 975,
+          "end": 1975
+        },
+        {
+          "start": 1050,
+          "end": 2050
+        },
+        {
+          "start": 1125,
+          "end": 2125
+        },
+        {
+          "start": 1200,
+          "end": 2200
+        },
+        {
+          "start": 1275,
+          "end": 2275
+        },
+        {
+          "start": 1350,
+          "end": 2350
+        },
+        {
+          "start": 1425,
+          "end": 2425
+        },
+        {
+          "start": 1500,
+          "end": 2500
+        },
+        {
+          "start": 1575,
+          "end": 2575
+        },
+        {
+          "start": 1650,
+          "end": 2650
+        },
+        {
+          "start": 1725,
+          "end": 2725
+        },
+        {
+          "start": 1800,
+          "end": 2800
+        },
+        {
+          "start": 1875,
+          "end": 2875
+        },
+        {
+          "start": 1950,
+          "end": 2950
+        },
+        {
+          "start": 2000,
+          "end": 3000
+        }
+      ]
+    },
+    {
+      "distancia": "1K",
+      "id": "Tirada",
+      "actividad": "Tirada",
+      "fecha": "2027-01-10",
+      "tiempo_estimado": "5:22",
+      "rangos": [
+        {
+          "start": 0,
+          "end": 1000
+        },
+        {
+          "start": 75,
+          "end": 1075
+        },
+        {
+          "start": 150,
+          "end": 1150
+        },
+        {
+          "start": 225,
+          "end": 1225
+        },
+        {
+          "start": 300,
+          "end": 1300
+        },
+        {
+          "start": 375,
+          "end": 1375
+        },
+        {
+          "start": 450,
+          "end": 1450
+        },
+        {
+          "start": 525,
+          "end": 1525
+        },
+        {
+          "start": 600,
+          "end": 1600
+        },
+        {
+          "start": 675,
+          "end": 1675
+        },
+        {
+          "start": 750,
+          "end": 1750
+        },
+        {
+          "start": 825,
+          "end": 1825
+        },
+        {
+          "start": 900,
+          "end": 1900
+        },
+        {
+          "start": 975,
+          "end": 1975
+        },
+        {
+          "start": 1050,
+          "end": 2050
+        },
+        {
+          "start": 1125,
+          "end": 2125
+        },
+        {
+          "start": 1200,
+          "end": 2200
+        },
+        {
+          "start": 1275,
+          "end": 2275
+        },
+        {
+          "start": 1350,
+          "end": 2350
+        },
+        {
+          "start": 1425,
+          "end": 2425
+        },
+        {
+          "start": 1500,
+          "end": 2500
+        },
+        {
+          "start": 1575,
+          "end": 2575
+        },
+        {
+          "start": 1650,
+          "end": 2650
+        },
+        {
+          "start": 1725,
+          "end": 2725
+        },
+        {
+          "start": 1800,
+          "end": 2800
+        },
+        {
+          "start": 1875,
+          "end": 2875
+        },
+        {
+          "start": 1950,
+          "end": 2950
+        },
+        {
+          "start": 2000,
+          "end": 3000
+        }
+      ]
+    },
+    {
+      "distancia": "5K",
+      "id": "Carrera",
+      "actividad": "Carrera",
+      "fecha": "2027-01-10",
+      "tiempo_estimado": "20:12",
+      "rangos": [
+        {
+          "start": 0,
+          "end": 5000
+        },
+        {
+          "start": 75,
+          "end": 5075
+        },
+        {
+          "start": 150,
+          "end": 5150
+        },
+        {
+          "start": 225,
+          "end": 5225
+        },
+        {
+          "start": 300,
+          "end": 5300
+        },
+        {
+          "start": 375,
+          "end": 5375
+        },
+        {
+          "start": 450,
+          "end": 5450
+        },
+        {
+          "start": 525,
+          "end": 5525
+        },
+        {
+          "start": 600,
+          "end": 5600
+        },
+        {
+          "start": 675,
+          "end": 5675
+        },
+        {
+          "start": 750,
+          "end": 5750
+        },
+        {
+          "start": 825,
+          "end": 5825
+        },
+        {
+          "start": 900,
+          "end": 5900
+        },
+        {
+          "start": 975,
+          "end": 5975
+        },
+        {
+          "start": 1000,
+          "end": 6000
+        }
+      ]
+    },
+    {
+      "distancia": "5K",
+      "id": "Tirada",
+      "actividad": "Tirada",
+      "fecha": "2027-01-10",
+      "tiempo_estimado": "27:00",
+      "rangos": [
+        {
+          "start": 8000,
+          "end": 13000
+        },
+        {
+          "start": 8075,
+          "end": 13075
+        },
+        {
+          "start": 8150,
+          "end": 13150
+        },
+        {
+          "start": 8225,
+          "end": 13225
+        },
+        {
+          "start": 8300,
+          "end": 13300
+        },
+        {
+          "start": 8375,
+          "end": 13375
+        },
+        {
+          "start": 8450,
+          "end": 13450
+        },
+        {
+          "start": 8525,
+          "end": 13525
+        },
+        {
+          "start": 8600,
+          "end": 13600
+        },
+        {
+          "start": 8675,
+          "end": 13675
+        },
+        {
+          "start": 8750,
+          "end": 13750
+        },
+        {
+          "start": 8825,
+          "end": 13825
+        },
+        {
+          "start": 8900,
+          "end": 13900
+        },
+        {
+          "start": 8975,
+          "end": 13975
+        },
+        {
+          "start": 9050,
+          "end": 14050
+        },
+        {
+          "start": 9125,
+          "end": 14125
+        },
+        {
+          "start": 9200,
+          "end": 14200
+        },
+        {
+          "start": 9275,
+          "end": 14275
+        },
+        {
+          "start": 9350,
+          "end": 14350
+        },
+        {
+          "start": 9425,
+          "end": 14425
+        },
+        {
+          "start": 9500,
+          "end": 14500
+        },
+        {
+          "start": 9575,
+          "end": 14575
+        },
+        {
+          "start": 9650,
+          "end": 14650
+        },
+        {
+          "start": 9725,
+          "end": 14725
+        },
+        {
+          "start": 9800,
+          "end": 14800
+        },
+        {
+          "start": 9875,
+          "end": 14875
+        },
+        {
+          "start": 9950,
+          "end": 14950
+        },
+        {
+          "start": 10000,
+          "end": 15000
+        }
+      ]
+    },
+    {
+      "distancia": "10K",
+      "id": "Carrera",
+      "actividad": "Carrera",
+      "fecha": "2027-01-10",
+      "tiempo_estimado": "40:42",
+      "rangos": [
+        {
+          "start": 0,
+          "end": 10000
+        },
+        {
+          "start": 75,
+          "end": 10075
+        },
+        {
+          "start": 150,
+          "end": 10150
+        },
+        {
+          "start": 225,
+          "end": 10225
+        },
+        {
+          "start": 300,
+          "end": 10300
+        }
+      ]
+    },
+    {
+      "distancia": "10K",
+      "id": "Tirada",
+      "actividad": "Tirada",
+      "fecha": "2027-01-10",
+      "tiempo_estimado": "54:22",
+      "rangos": [
+        {
+          "start": 3000,
+          "end": 13000
+        },
+        {
+          "start": 3075,
+          "end": 13075
+        },
+        {
+          "start": 3150,
+          "end": 13150
+        },
+        {
+          "start": 3225,
+          "end": 13225
+        },
+        {
+          "start": 3300,
+          "end": 13300
+        },
+        {
+          "start": 3375,
+          "end": 13375
+        },
+        {
+          "start": 3450,
+          "end": 13450
+        },
+        {
+          "start": 3525,
+          "end": 13525
+        },
+        {
+          "start": 3600,
+          "end": 13600
+        },
+        {
+          "start": 3675,
+          "end": 13675
+        },
+        {
+          "start": 3750,
+          "end": 13750
+        },
+        {
+          "start": 3825,
+          "end": 13825
+        },
+        {
+          "start": 3900,
+          "end": 13900
+        },
+        {
+          "start": 3975,
+          "end": 13975
+        },
+        {
+          "start": 4050,
+          "end": 14050
+        },
+        {
+          "start": 4125,
+          "end": 14125
+        },
+        {
+          "start": 4200,
+          "end": 14200
+        },
+        {
+          "start": 4275,
+          "end": 14275
+        },
+        {
+          "start": 4350,
+          "end": 14350
+        },
+        {
+          "start": 4425,
+          "end": 14425
+        },
+        {
+          "start": 4500,
+          "end": 14500
+        },
+        {
+          "start": 4575,
+          "end": 14575
+        },
+        {
+          "start": 4650,
+          "end": 14650
+        },
+        {
+          "start": 4725,
+          "end": 14725
+        },
+        {
+          "start": 4800,
+          "end": 14800
+        },
+        {
+          "start": 4875,
+          "end": 14875
+        },
+        {
+          "start": 4950,
+          "end": 14950
+        },
+        {
+          "start": 5000,
+          "end": 15000
+        }
+      ]
+    },
+    {
+      "distancia": "15K",
+      "id": "Tirada",
+      "actividad": "Tirada",
+      "fecha": "2027-01-10",
+      "tiempo_estimado": "1:21:55",
+      "rangos": [
+        {
+          "start": 0,
+          "end": 15000
+        },
+        {
+          "start": 75,
+          "end": 15075
+        },
+        {
+          "start": 150,
+          "end": 15150
+        },
+        {
+          "start": 225,
+          "end": 15225
+        },
+        {
+          "start": 300,
+          "end": 15300
+        },
+        {
+          "start": 375,
+          "end": 15375
+        },
+        {
+          "start": 450,
+          "end": 15450
+        },
+        {
+          "start": 525,
+          "end": 15525
+        },
+        {
+          "start": 600,
+          "end": 15600
+        },
+        {
+          "start": 675,
+          "end": 15675
+        },
+        {
+          "start": 750,
+          "end": 15750
+        },
+        {
+          "start": 825,
+          "end": 15825
+        },
+        {
+          "start": 900,
+          "end": 15900
+        },
+        {
+          "start": 975,
+          "end": 15975
+        },
+        {
+          "start": 1050,
+          "end": 16050
+        },
+        {
+          "start": 1125,
+          "end": 16125
+        },
+        {
+          "start": 1200,
+          "end": 16200
+        },
+        {
+          "start": 1275,
+          "end": 16275
+        },
+        {
+          "start": 1350,
+          "end": 16350
+        },
+        {
+          "start": 1425,
+          "end": 16425
+        },
+        {
+          "start": 1500,
+          "end": 16500
+        },
+        {
+          "start": 1575,
+          "end": 16575
+        },
+        {
+          "start": 1650,
+          "end": 16650
+        },
+        {
+          "start": 1725,
+          "end": 16725
+        },
+        {
+          "start": 1800,
+          "end": 16800
+        },
+        {
+          "start": 1875,
+          "end": 16875
+        },
+        {
+          "start": 1950,
+          "end": 16950
+        },
+        {
+          "start": 2000,
+          "end": 17000
+        }
+      ]
+    },
+    {
+      "distancia": "21K",
+      "id": "Tirada",
+      "actividad": "Tirada",
+      "fecha": "2027-01-10",
+      "tiempo_estimado": "1:55:44",
+      "rangos": [
+        {
+          "start": 0,
+          "end": 21097
+        },
+        {
+          "start": 75,
+          "end": 21172
+        },
+        {
+          "start": 150,
+          "end": 21247
+        },
+        {
+          "start": 225,
+          "end": 21322
+        },
+        {
+          "start": 300,
+          "end": 21397
+        },
+        {
+          "start": 375,
+          "end": 21472
+        },
+        {
+          "start": 450,
+          "end": 21547
+        },
+        {
+          "start": 525,
+          "end": 21622
+        },
+        {
+          "start": 600,
+          "end": 21697
+        },
+        {
+          "start": 675,
+          "end": 21772
+        },
+        {
+          "start": 750,
+          "end": 21847
+        },
+        {
+          "start": 825,
+          "end": 21922
+        },
+        {
+          "start": 900,
+          "end": 21997
+        },
+        {
+          "start": 975,
+          "end": 22072
+        },
+        {
+          "start": 1000,
+          "end": 22097
+        }
+      ]
+    }
+  ],
   "avisos": [],
-  "nota": "Plata, bronce y 15K salen de ventanas de km completos; el oro de 1K a 42K debe contrastarse con get_best_efforts periodo all."
+  "nota": "Los tiempos sin metodo 'metros' son estimaciones por km completos. Cada entrada de a_afinar se mide con get_interval_intensity_stats (range_basis distance, sus rangos) y `rc.py tramo`; luego se repite marcas con --afinadas. El oro de 1K, 5K, 10K, 21K y 42K se contrasta con get_best_efforts periodo all."
 }

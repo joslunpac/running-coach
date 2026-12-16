@@ -45,7 +45,8 @@ Quién lo usa: `/iniciar-plan` lo crea; `/siguiente-semana` y `/actualizar-sesio
 lo leen siempre y no funcionan sin él; `/carrera` lo lee y propone cambios menores
 de una carrera (objetivo, tabla de carreras, marcas, tolerancia, avituallamiento
 de la carrera A); `/analizar` lo usa como contexto y puede continuar sin él;
-`/actualizar-dashboard` lo lee para el dashboard, sin escribir nunca en él.
+`/actualizar-dashboard` y `/actualizar-tablero` lo leen para el dashboard y el
+Tablero de marcas, sin escribir nunca en él.
 
 ---
 
@@ -265,10 +266,13 @@ pertenecen a un plan: pasan íntegras al Perfil siguiente.
 - **Dashboard**: sí | no
 - **Artefacto**: [identificador del artefacto]
 - **Tareas programadas**: [nombres exactos de las tareas de actualización]
+- **Tablero de marcas**: [identificador del artefacto]
 ```
 
 La sección "Dashboard" es opcional: con "no" o sin ella, no hay dashboard. Las
-líneas de artefacto y tareas solo existen cuando el dashboard ya está creado.
+líneas de artefacto y tareas solo existen cuando el dashboard ya está creado; la
+de "Tablero de marcas", cuando existe ese tablero (va aquí aunque no haya
+dashboard).
 
 El Perfil no lleva registro de cambios: su estado actual ya está en sus
 secciones (salud con sus fechas, historial de umbrales, marcas, carreras) y lo
@@ -351,21 +355,30 @@ Los 3 mejores tiempos en 1K, 5K, 10K, 15K, 21K y 42K, una marca por actividad
 (una misma actividad no ocupa dos puestos de la misma distancia). Las usa
 el dashboard para su medallero y las skills como referencia de nivel.
 
-**Cómo se calculan** (solo actividades de carrera a pie):
+**Cómo se calculan** (solo actividades de carrera a pie). Como Strava: el
+tramo continuo más rápido de esa distancia exacta, empiece donde empiece, medido
+por metros y no por kilómetros completos.
 
-1. **Oro**: `get_best_efforts` con periodo `all`, cuando da esa distancia.
-2. **Plata, bronce, y el 15K**: la mejor ventana de N kilómetros completos
-   consecutivos de `distance_splits` de cada actividad candidata (N = 1, 5, 10,
-   15, 21 o 42). Para 21K y 42K se suma la fracción restante (0,0975 o 0,195 km)
-   al ritmo de esa ventana.
+1. **Oro de 1K, 5K, 10K, 21K y 42K**: `get_best_efforts` con periodo `all`, cuando
+   da esa distancia (ya mide por metros).
+2. **El resto (plata, bronce y el 15K)**, en tres pasos:
+   - `rc.py marcas` estima cada distancia con ventanas de kilómetros completos y
+     lista en `a_afinar` las candidatas que pueden entrar en el top 3 (hasta un
+     2 % peores que el tercer puesto), cada una con sus rangos de barrido.
+   - Cada candidata se mide con `get_interval_intensity_stats` (`range_basis`
+     `distance`, `metric` `pace`, esos rangos) y `rc.py tramo`. Si `tramo`
+     devuelve `afinar`, se repite la llamada con esos rangos y se vuelve a pasar
+     por `tramo`: el resultado queda al segundo.
+   - `rc.py marcas` con `--afinadas` da el top 3 definitivo. Solo se registran
+     tiempos medidos por metros.
 3. **Candidatas**: las carreras (eventos RACE con actividad) y las 10
    actividades con mejor ritmo medio cuya distancia alcanza la de la marca.
-4. **Actividad**: el nombre que tiene en Intervals.icu.
+4. **Actividad**: el nombre de la carrera (evento RACE A, B o C de ese día, con
+   `--carreras`) si la hay; si no, el nombre de la actividad en Intervals.icu.
 
-Los pasos 2 y 3 los calcula el script `rc.py marcas` (uso en
-`references/escritura/scripts.md`) a partir de la salida de `get_activity_detail`,
-con los segundos de cada parcial; también dice qué entra en el top 3 sin repetir
-actividad. El oro se sigue contrastando con `get_best_efforts`.
+Una marca de la tabla calculada antes por kilómetros completos se vuelve a medir
+por metros la próxima vez que se revisen las marcas, y se corrige su nombre si
+fue una carrera.
 
 **Cuándo se actualizan**:
 

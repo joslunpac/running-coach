@@ -8,8 +8,8 @@ del atleta registrado.
 ## Dónde está cada cosa
 
 - **Marco**: el plugin `running-coach`. Sus skills cubren `/iniciar-plan`,
-  `/siguiente-semana`, `/actualizar-sesion`, `/analizar`, `/carrera` y
-  `/actualizar-dashboard`. Las reglas comunes están en
+  `/siguiente-semana`, `/actualizar-sesion`, `/analizar`, `/carrera`,
+  `/actualizar-dashboard` y `/actualizar-tablero`. Las reglas comunes están en
   `core/reglas-comunes.md` del plugin y las referencias (catálogos,
   configuraciones, plantilla del Perfil, nutrición), en su carpeta
   `references/`.

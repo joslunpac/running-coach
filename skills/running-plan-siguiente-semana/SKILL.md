@@ -95,8 +95,8 @@ a partir de datos agregados o por parecido de cifras.
    escalón.
 7. **Marcas personales**: de cada actividad de carrera posterior a "Revisadas
    hasta" del Perfil, sus mejores tramos de 1, 5, 10, 15, 21 y 42 km con el
-   método del bloque "Marcas personales" de la plantilla, calculados con
-   `rc.py marcas`. Si alguno entra en el top 3 de su distancia y no está ya en
+   método del bloque "Marcas personales" de la plantilla: por metros, como
+   Strava, con `rc.py marcas` y `rc.py tramo`. Si alguno entra en el top 3 de su distancia y no está ya en
    la tabla, se enseña en el cierre de la semana y se propone como
    cambio del Perfil.
 8. **Logros**: nueva marca, fin de fase, hito de volumen, buena racha o una
@@ -302,6 +302,11 @@ Antes de enviar, `rc.py cuadre` de la semana que entra contra su objetivo y
   fila, añadir fila, recalcular automáticos, subir versión; la vigencia es la del
   cambio real, y si no está clara se pregunta); objetivo de una semana (su fila
   de la estructura del plan, en la misma operación que su nota semanal).
+- **Tablero de marcas**, solo si se registró una nueva mejor marca (puesto 1) de
+  42K, 21K, 15K, 10K o 5K: tras escribir el Perfil, se actualiza
+  el Tablero de marcas con `running-actualizar-tablero` (apartado "Actualizar"), si
+  la sección "Dashboard" del Perfil tiene la línea "Tablero de marcas". No pide
+  permiso: no escribe en Intervals.icu.
 - **Nota de rutinas**, si cambian fase y pliometría o algo de la rutina.
 - Verificación completa.
 - Si el Perfil dice que el atleta introduce a mano el objetivo semanal en
