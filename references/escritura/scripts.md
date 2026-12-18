@@ -93,18 +93,21 @@ Suma la distancia de las actividades de carrera por `gear_name` en el rango
 (por ejemplo, la semana o desde el inicio del plan). El total acumulado de
 cada par es el de `get_gear`.
 
-## perfil — el Perfil sin leerlo entero
+## nota — las notas del atleta sin leerlas enteras
 
 ```bash
-python3 "$RC" perfil notas.json --secciones
-python3 "$RC" perfil notas.json --seccion "Marcas personales"
+python3 "$RC" nota notas.json --secciones
+python3 "$RC" nota notas.json --seccion "Marcas personales"
+python3 "$RC" nota notas.json --seccion "Estructura del plan" --fecha 2026-03-02
 ```
 
 `notas.json`: la salida de `get_events` categoría NOTE, o el archivo donde la
-herramienta la guardó por ser demasiado grande. Devuelve el texto del Perfil
-(o de otra nota con `--titulo`), solo una sección o la lista de secciones.
-Leer solo las secciones que hacen falta ahorra mucho contexto: el Perfil
-completo puede superar el límite de una lectura.
+herramienta la guardó por ser demasiado grande. Busca en `[RC] Perfil del plan`
+(el más reciente, o el vigente en `--fecha`), `[RC] Atleta` y
+`[RC] Configuración` (o solo en la nota de `--titulo`). Devuelve, de cada nota
+donde está, su título, su identificador, su fecha y el texto: entero, solo la
+sección pedida, o la lista de secciones con `--secciones`. Leer solo las
+secciones que hacen falta ahorra mucho contexto.
 
 ## marcas — mejores tramos y top 3
 
@@ -114,7 +117,7 @@ python3 "$RC" marcas detalles.json [--tabla tabla.json] [--carreras carreras.jso
 
 `detalles.json`: una lista con la salida de `get_activity_detail` (con
 `distance_splits`) de cada actividad candidata. `tabla.json`: la tabla de marcas
-del Perfil como lista de `{"distancia", "puesto", "tiempo", "actividad"}`.
+de la nota Atleta como lista de `{"distancia", "puesto", "tiempo", "actividad"}`.
 `carreras.json`: la salida de `get_events` categoría RACE del periodo; cada
 carrera da su nombre a la actividad de ese día (si hay varias, a la de distancia
 más próxima). `afinadas.json`: `[{"id", "distancia", "tiempo"}]` con los tiempos
@@ -145,7 +148,7 @@ como Strava.
 python3 "$RC" tablero marcas.txt [--titulo "Mejores marcas"] > data.json
 ```
 
-`marcas.txt`: la salida de `perfil --seccion "Marcas personales"`. Toma el
+`marcas.txt`: la salida de `nota --seccion "Marcas personales"`. Toma el
 puesto 1 de 42K, 21K, 15K, 10K y 5K con su fecha y su actividad y escribe el
 `data.json` del Tablero (tiempos en hh:mm:ss; una distancia sin marca, con
 valores nulos).
@@ -171,7 +174,7 @@ Reparte las unidades entre la primera toma y la última permitida (por defecto,
 20 minutos antes del final), alterna los productos en el orden dado y, si hay
 puestos, acerca cada toma al puesto libre más próximo dentro de media
 separación; si no hay ninguno, la deja entre puestos. Los gramos por hora salen
-de la referencia de nutrición y del Perfil; el script no los decide. El gel
+de la referencia de nutrición y de la nota Atleta; el script no los decide. El gel
 previo a la salida va aparte y no cuenta en los gramos por hora: con
 `--previo <minutos antes de la salida>`, avisa si la primera toma queda a
 menos de 30 minutos de él.

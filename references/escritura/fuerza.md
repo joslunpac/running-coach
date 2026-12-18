@@ -14,7 +14,7 @@ campos en la misma llamada**:
   nuevo, nivel de pliometría o su retirada con el motivo, nivel de ejecución y qué
   cae, precauciones puntuales por carrera, fatiga o molestia. **Nunca** ejercicios
   con series, bloques, montajes ni explicaciones técnicas (viven en el catálogo y
-  en la nota de rutinas), ni restricciones permanentes (viven en el Perfil).
+  en la nota de rutinas), ni restricciones permanentes (viven en las notas del atleta).
   **Ninguna línea empieza por guion.** Si no hay nada distinto, basta una frase:
   "Sesión completa, misma carga que la semana pasada."
 - **`description`**: un único paso con la duración, **sin objetivo de
@@ -25,7 +25,7 @@ Main Set 1x
 - 75m
 ```
 
-Los minutos son los del Perfil para esa sesión, ajustados al nivel de ejecución
+Los minutos son los del Perfil del plan para esa sesión, ajustados al nivel de ejecución
 según los porcentajes de la sección 6 del catálogo, redondeados a 5 minutos.
 
 - **Por qué el paso**: Intervals.icu recalcula la duración a partir de los pasos

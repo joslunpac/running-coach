@@ -8,11 +8,11 @@ la salida estandar. Uso detallado en references/escritura/scripts.md del plugin.
 Subcomandos:
   marcas    Mejores tramos de 1, 5, 10, 15, 21 y 42 km y comparacion con el top 3.
   tramo     Mejor tramo por metros (como Strava) de un barrido de rangos de distancia.
-  tablero   data.json del Tablero de marcas desde "Marcas personales" del Perfil.
+  tablero   data.json del Tablero de marcas desde "Marcas personales" de la nota Atleta.
   cruce     Planificado frente a realizado por fecha (carrera y fuerza), con
             sesiones movidas y notas de descanso.
   zapatillas Kilometros de cada par en un rango.
-  perfil    Extrae el Perfil (o una seccion) de una lectura grande de notas.
+  nota      Extrae una nota del atleta (o una seccion) de una lectura grande de notas.
   cuadre    Kilometros planificados de una semana frente a su objetivo.
   riegel    Prediccion de tiempos a partir de marcas de referencia.
   pauta     Tomas de avituallamiento por minuto y kilometro.
@@ -107,7 +107,7 @@ def mejor_ventana(spl, km):
 
     Para distancias no enteras (21,0975 y 42,195) se usa la ventana de N enteros
     y se suma la fraccion restante al ritmo de esa ventana, como fija la
-    plantilla del Perfil. Devuelve (segundos, km_inicio) o None.
+    plantilla de la nota Atleta. Devuelve (segundos, km_inicio) o None.
     """
     enteros = [t for d, t in spl if abs(d - 1.0) < 0.02]
     n = int(km)
@@ -516,29 +516,49 @@ def cmd_zapatillas(a):
 
 
 # ----------------------------------------------------------------------------
-# perfil
+# nota
 # ----------------------------------------------------------------------------
 
-def cmd_perfil(a):
+NOTAS = ["[RC] Perfil del plan", "[RC] Atleta", "[RC] Configuración"]
+
+
+def secciones_de(texto):
+    return [(p.split("\n", 1)[0].strip(), p) for p in re.split(r"(?m)^## ", texto)[1:]]
+
+
+def cmd_nota(a):
     eventos = lista(cargar(a.eventos), "data", "events")
-    titulo = a.titulo
-    hallados = [e for e in eventos if (e.get("name") or "") == titulo]
-    if not hallados:
-        salida({"encontrado": False, "titulo": titulo})
-        sys.exit(1)
-    if len(hallados) > 1:
-        sys.stderr.write(f"Aviso: hay {len(hallados)} notas con el título '{titulo}'\n")
-    ev = hallados[0]
-    texto = ev.get("description") or ""
+    titulos = [a.titulo] if a.titulo else NOTAS
+    elegidas = []
+    for t in titulos:
+        hallados = [e for e in eventos if (e.get("name") or "") == t]
+        if a.fecha:
+            hallados = [e for e in hallados if fecha_de(e.get("start_date_local", "")) <= a.fecha]
+        if not hallados:
+            continue
+        hallados.sort(key=lambda e: fecha_de(e.get("start_date_local", "")))
+        if len(hallados) > 1 and t != NOTAS[0]:
+            sys.stderr.write(f"Aviso: hay {len(hallados)} notas con el título '{t}'\n")
+        elegidas.append(hallados[-1])
     if a.seccion:
-        partes = re.split(r"(?m)^## ", texto)
-        sel = [p for p in partes[1:] if p.split("\n", 1)[0].strip().lower().startswith(a.seccion.lower())]
-        texto = "\n".join("## " + p.rstrip() for p in sel) if sel else ""
+        q = a.seccion.lower()
+        elegidas = [e for e in elegidas
+                    if any(c.lower().startswith(q) for c, _ in secciones_de(e.get("description") or ""))]
+    if not elegidas:
+        salida({"encontrado": False, "titulos": titulos, "seccion": a.seccion})
+        sys.exit(1)
     if a.secciones:
-        cab = [p.split("\n", 1)[0].strip() for p in re.split(r"(?m)^## ", ev.get("description") or "")[1:]]
-        salida({"id": ev.get("id"), "fecha": fecha_de(ev.get("start_date_local", "")), "secciones": cab})
+        salida([{"titulo": e.get("name"), "id": e.get("id"), "fecha": fecha_de(e.get("start_date_local", "")),
+                 "secciones": [c for c, _ in secciones_de(e.get("description") or "")]} for e in elegidas])
         return
-    sys.stdout.write(f"id: {ev.get('id')}\nfecha: {fecha_de(ev.get('start_date_local', ''))}\n\n{texto}\n")
+    bloques = []
+    for e in elegidas:
+        texto = e.get("description") or ""
+        if a.seccion:
+            q = a.seccion.lower()
+            texto = "\n".join("## " + p.rstrip() for c, p in secciones_de(texto) if c.lower().startswith(q))
+        bloques.append(f"titulo: {e.get('name')}\nid: {e.get('id')}\nfecha: {fecha_de(e.get('start_date_local', ''))}\n\n{texto}\n")
+    sys.stdout.write("\n".join(bloques))
 
 
 # ----------------------------------------------------------------------------
@@ -845,7 +865,7 @@ def main():
 
     s = sub.add_parser("marcas", help="mejores tramos y top 3")
     s.add_argument("actividades", help="JSON: lista de salidas de get_activity_detail con distance_splits")
-    s.add_argument("--tabla", help="JSON: tabla actual de marcas del Perfil")
+    s.add_argument("--tabla", help="JSON: tabla actual de marcas de la nota Atleta")
     s.add_argument("--carreras", help="JSON de get_events category RACE: nombre de la carrera del día")
     s.add_argument("--afinadas", help="JSON: [{id, distancia, tiempo}] medidos por metros con `tramo`")
     s.set_defaults(f=cmd_marcas)
@@ -856,7 +876,7 @@ def main():
     s.set_defaults(f=cmd_tramo)
 
     s = sub.add_parser("tablero", help="data.json del Tablero de marcas")
-    s.add_argument("marcas", help="texto de `perfil --seccion \"Marcas personales\"`")
+    s.add_argument("marcas", help="texto de `nota --seccion \"Marcas personales\"`")
     s.add_argument("--titulo", default="Mejores marcas", help="título de la pestaña del navegador")
     s.set_defaults(f=cmd_tablero)
 
@@ -876,12 +896,13 @@ def main():
     s.add_argument("--hasta", required=True)
     s.set_defaults(f=cmd_zapatillas)
 
-    s = sub.add_parser("perfil", help="extraer el Perfil u otra nota de un get_events grande")
+    s = sub.add_parser("nota", help="extraer una nota del atleta (o una sección) de un get_events grande")
     s.add_argument("eventos", help="JSON de get_events category NOTE (o el archivo donde se guardó)")
-    s.add_argument("--titulo", default="[RC] Perfil del atleta")
+    s.add_argument("--titulo", help="una nota concreta; sin él, busca en Perfil del plan, Atleta y Configuración")
     s.add_argument("--seccion", help="solo la sección que empieza por este nombre, p. ej. 'Marcas personales'")
-    s.add_argument("--secciones", action="store_true", help="listar las secciones")
-    s.set_defaults(f=cmd_perfil)
+    s.add_argument("--fecha", help="AAAA-MM-DD: el Perfil del plan vigente en esa fecha (por defecto, el último)")
+    s.add_argument("--secciones", action="store_true", help="listar las secciones de cada nota")
+    s.set_defaults(f=cmd_nota)
 
     s = sub.add_parser("cuadre", help="km planificados de una semana")
     s.add_argument("eventos", help="JSON de get_events")

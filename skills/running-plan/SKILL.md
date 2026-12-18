@@ -1,21 +1,21 @@
 ---
 name: running-plan
-description: "Usar con \"/iniciar-plan\" o para configurar Running Coach, empezar un plan nuevo (tras la carrera A, un parón o desde cero), convertir un borrador en plan, o reestructurar o volver a auditar el plan vigente: fotografía, entrevista, diseño y auditoría de la estructura, Perfil y propuesta completa. No para ajustar una semana (\"/siguiente-semana\")."
+description: "Usar con \"/iniciar-plan\" o para configurar Running Coach, empezar un plan nuevo (tras la carrera A, un parón o desde cero), convertir un borrador en plan, o reestructurar o volver a auditar el plan vigente: fotografía, entrevista, diseño y auditoría de la estructura, notas del atleta y propuesta completa. No para ajustar una semana (\"/siguiente-semana\")."
 ---
 
 # Running — Iniciar plan
 
 Arranca un plan: contexto → fotografía → entrevista → diseño de la estructura →
-auditoría → Perfil → propuesta completa → registro tras aprobación. **No hace el
+auditoría → notas del atleta → propuesta completa → registro tras aprobación. **No hace el
 ajuste fino semana a semana**: la propuesta inicial es una vista global con los
 datos del arranque; los ajustes por fatiga o cumplimiento son de
 `/siguiente-semana`.
 
 No existe ningún plan de Intervals.icu del que leer fases ni volúmenes: la
-estructura del plan la diseña esta skill y vive en el Perfil.
+estructura del plan la diseña esta skill y vive en el Perfil del plan.
 
 Aplica `core/reglas-comunes.md` de la raíz del plugin (dos carpetas por encima
-de esta skill): rutas, referencias, aprobación, datos excluidos, lenguaje,
+de esta skill): rutas, referencias, aprobación, datos de salud, lenguaje,
 prudencia clínica y fallos del MCP. Aquí solo va lo propio de esta skill.
 
 | Referencia | Para qué |
@@ -23,7 +23,7 @@ prudencia clínica y fallos del MCP. Aquí solo va lo propio de esta skill.
 | 03 Configuraciones por distancia | Nivel; estructura de un plan; volúmenes; progresión; cómputo de carreras; reparto semanal; diseño del volumen |
 | 01 Catálogo de sesiones de carrera | Tipos de sesión por distancia, nivel y fase; zapatillas |
 | 02 Catálogo de trabajo complementario | Patrones, sesiones de fuerza, rutina, modulación, salud |
-| 04 Plantilla del perfil del atleta | Formato, localización y mantenimiento del Perfil |
+| 04 Plantilla de las notas del atleta | Perfil del plan, Atleta y Configuración: formato, localización y mantenimiento |
 | 06 Nutrición e hidratación | Pautas y entrenamiento del intestino |
 | `running-actualizar-sesion` | Reglas de escritura |
 
@@ -47,7 +47,8 @@ prudencia clínica y fallos del MCP. Aquí solo va lo propio de esta skill.
 
 ## Paso 1 — Situación de partida
 
-1. **Perfil existente**, localizado según la plantilla, y cualquier nota
+1. **Notas del atleta** existentes (Perfil del plan vigente, Atleta y
+   Configuración), localizadas según la plantilla, y cualquier nota
    `[RC] Borrador de plan`.
 2. **Carreras**: `get_events` de las categorías de carrera (A, B y C) desde hoy
    hasta 12–18 meses adelante, y la última carrera A ya corrida.
@@ -61,7 +62,7 @@ Con eso, identificar el caso:
 | Primera configuración | Plan nuevo desde el lunes en que se arranca |
 | Plan anterior terminado (su carrera A ya pasó) | Plan nuevo desde el lunes siguiente a esa carrera A, o desde la vuelta de un parón |
 | Hay un borrador de plan | Se usa como punto de partida y se confirma |
-| El plan vigente sigue en curso | Reestructurar o volver a auditar ese plan, no crear otro. Cambio menor del Perfil vigente |
+| El plan vigente sigue en curso | Reestructurar o volver a auditar ese plan, no crear otro. Cambio menor del Perfil del plan vigente |
 
 Proponer al atleta la fecha de inicio y la carrera A (o la ausencia de carrera
 A) y esperar confirmación. Si hay varias candidatas a carrera A, no elegir por
@@ -91,7 +92,7 @@ de ritmo y FC con sus horquillas, FC máxima y en reposo, peso y estatura,
 métricas de salud y fatiga disponibles, historial reciente relevante y mejores
 marcas personales: los 3 mejores tiempos en 1K, 5K, 10K, 15K, 21K y 42K con su
 fecha y su actividad (o el nombre de la carrera), con el método del bloque
-"Marcas personales" de la plantilla del Perfil, por metros (si el Perfil anterior ya las tiene, se parte de ellas y
+"Marcas personales" de la plantilla, por metros (si la nota Atleta ya las tiene, se parte de ellas y
 solo se revisan las actividades posteriores a su "Revisadas hasta"). Lo que
 no esté, "no disponible".
 
@@ -104,9 +105,15 @@ datos no disponibles.
 ## Paso 5 — Entrevista
 
 Corta, una pregunta o grupo corto por bloque, esperando respuesta. Antes, enseñar
-lo ya conocido y preguntar si hay algo que corregir. Si existe un Perfil de un
-plan anterior o un borrador, se usa como base: se confirma lo que sigue vigente y
-solo se pregunta lo que cambia.
+lo ya conocido y preguntar si hay algo que corregir.
+
+**Si ya hay datos** (notas Atleta y Configuración, Perfil del plan anterior o
+borrador), cada bloque parte de ellos: se enseña el valor registrado y se
+pregunta si se mantiene, en lugar de preguntarlo desde cero. Por ejemplo: "Sueles
+salir entre semana de 18:00 a 22:00 y el fin de semana sobre las 8:00: ¿lo
+mantenemos?". Lo que el atleta confirma no se vuelve a preguntar; lo que cambia
+se actualiza en su nota. Solo se pregunta en abierto lo que no consta o lo que es
+propio del plan nuevo (objetivo, carreras, estructura semanal, volumen).
 
 1. **Objetivo**: preguntarlo siempre, aunque parezca evidente por la carrera A.
    Si difiere de lo leído, manda el del atleta. Con él se fija el nivel (sección 1
@@ -127,7 +134,7 @@ solo se pregunta lo que cambia.
    pactada, en una tabla breve. Preguntar si quiere cambiar alguno o si hay
    ejercicios que no quiera hacer. El atleta puede traer su propia rutina: se
    encaja en los huecos y se señala cualquier patrón que quede sin cubrir.
-7. **Zapatillas**: qué pares tiene (modelo, km acumulados, si los sabe), si alguno
+7. **Zapatillas**: qué pares tiene (con su nombre en Intervals.icu), si alguno
    tiene un uso reservado y si estrenará alguno durante el plan. Con un solo par no
    hay rotación. Con varios sin uso asignado, Claude propone un reparto con el
    criterio del catálogo de carrera y el atleta confirma. Su reparto propio
@@ -143,9 +150,9 @@ solo se pregunta lo que cambia.
    declarados se sigue adelante: la pauta se da en gramos y se completa después.
 9. **Entorno y preferencias**: ubicación habitual y el lugar exacto de la
    previsión meteorológica (con AccuWeather, su clave de ubicación, que Claude
-   busca con el conector y confirma con el atleta), terreno y desnivel habitual,
-   tipos de sesión o ejercicios que quiera evitar, datos que no quiera que se
-   usen en el análisis, si quiere notas en los días sin sesión, si introducirá a
+   busca con el conector y confirma con el atleta), a qué hora suele salir a
+   correr entre semana y el fin de semana, terreno y desnivel habitual, tipos de
+   sesión o ejercicios que quiera evitar, si quiere notas en los días sin sesión, si introducirá a
    mano el objetivo semanal en Intervals.icu, si introducirá a mano la carga de
    las sesiones de fuerza y movilidad (referencia de carga manual) y si mandan
    las zonas de Intervals.icu o las de su reloj.
@@ -155,7 +162,8 @@ solo se pregunta lo que cambia.
    cuando quiera.
 11. **Cierre**: "¿Algo más que deba tener en cuenta?"
 
-Resumir todo con el formato de la "Plantilla del perfil del atleta" y pedir
+Resumir todo con el formato de la "Plantilla de las notas del atleta", separado
+por nota, y pedir
 confirmación. Se registra en el Paso 10.
 
 ## Paso 6 — Diseño de la estructura del plan
@@ -225,7 +233,7 @@ Si la auditoría detectó que faltan días de carrera en las semanas altas, plan
 además una pregunta cerrada con los datos: qué semanas, qué reparto sale ahora, qué
 día se añadiría (normalmente un rodaje suave) y desde qué fase. Respuestas
 posibles: activarlo desde esa fase, mantener los días (limitación asumida, diciendo
-sus consecuencias) o decidirlo semana a semana. Se registra en el Perfil.
+sus consecuencias) o decidirlo semana a semana. Se registra en el Perfil del plan.
 
 Ninguna opción se asume por defecto. La decisión pasa a ser la **estructura
 oficial del plan**: no se vuelve a auditar salvo que el atleta lo pida o el plan
@@ -238,12 +246,12 @@ y no se duplica.
 
 La propuesta incluye, semana a semana y día a día:
 
-- **Sesiones de carrera** según la estructura semanal del Perfil, con pasos por
+- **Sesiones de carrera** según la estructura semanal del Perfil del plan, con pasos por
   distancia y ritmos relativos al umbral (zona o porcentaje; horquilla
   explícita solo para los fijados por decisión), según
   `running-actualizar-sesion`, del tipo que toque por distancia, nivel y fase
   (catálogo de carrera), rotando la calidad dentro de la fase y excluyendo lo que
-  el Perfil pida evitar. Si hay que elegir entre opciones de peso similar para
+  las preferencias de la nota Atleta pidan evitar. Si hay que elegir entre opciones de peso similar para
   una fase, preguntarlo una vez aquí.
 - **Cuadre** de cada semana con su objetivo de la tabla, con la regla de cómputo
   de carreras y descontando lo ya existente. Reducir o añadir un día de carrera
@@ -252,7 +260,7 @@ La propuesta incluye, semana a semana y día a día:
 - **Carreras** en su fecha con su función; su descripción según el formato de
   `running-actualizar-sesion`. Basta desarrollar una de cada tipo y listar el
   resto; si de alguna no se sabe cómo se afronta, preguntarlo.
-- **Sesiones de fuerza** en los días del Perfil, con la rutina registrada, el nivel
+- **Sesiones de fuerza** en los días del Perfil del plan, con la rutina registrada, el nivel
   de ejecución que toque por la sección 6 del catálogo y solo las indicaciones
   previsibles (primera sesión de un formato, carreras cercanas, descargas,
   tapering, nivel de pliometría de cada fase).
@@ -266,12 +274,13 @@ La propuesta incluye, semana a semana y día a día:
   `running-actualizar-sesion`. Basta desarrollar la pauta de una sesión de cada
   escalón y una de cada carrera, y resumir la progresión en una tabla por
   semanas.
-- **Notas de descanso** en los días sin sesión, si el Perfil las quiere; basta
+- **Notas de descanso** en los días sin sesión, si la Configuración las quiere; basta
   desarrollar dos o tres como muestra.
 - **Notas semanales** (bloques 1–8) de todas las semanas, con su título y su
   cabecera en el formato de la nota semanal, sin clima ni cumplimiento.
-- **Nota de Perfil**, **nota de rutinas** y la acción sobre el Perfil anterior o
-  el borrador (Paso 10).
+- **Notas del atleta** (Perfil del plan nuevo, nota de rutinas, y Atleta y
+  Configuración con sus cambios y su nueva fecha) y la acción sobre el borrador
+  (Paso 10).
 
 Preguntar: "¿Apruebas esta propuesta completa para crearla en Intervals.icu?"
 
@@ -280,33 +289,32 @@ Preguntar: "¿Apruebas esta propuesta completa para crearla en Intervals.icu?"
 Solo con aprobación clara. Todas las reglas de `running-actualizar-sesion`, en este
 orden:
 
-1. **Perfil anterior**, si es de un plan terminado: preguntar si archivarlo
-   (recomendado) o eliminarlo, sin decidir por el atleta, y ejecutarlo según la
-   plantilla **antes** de crear el nuevo.
-2. Crear `[RC] Perfil del atleta` en el lunes de inicio del plan, con la
-   estructura del plan completa, el historial de umbrales iniciado en una fila,
-   las marcas personales y todo lo que la plantilla manda pasar íntegro del
-   Perfil anterior (sección "Plan nuevo").
-   Si se reestructura el plan vigente, se edita esa nota como cambio menor,
-   conservando su historial.
+1. **Perfil del plan anterior** y su nota de rutinas: no se tocan.
+2. Crear `[RC] Perfil del plan` en el lunes de inicio del plan, con la
+   estructura del plan completa (sección "Plan nuevo" de la plantilla).
+   Si se reestructura el plan vigente, se edita esa nota como cambio menor.
 3. Crear o actualizar `[RC] Rutinas de referencia` en la misma fecha.
-4. Si se partió de un borrador, eliminarlo.
-5. Crear sesiones de carrera, de fuerza, notas semanales y notas de descanso.
-6. Escribir la descripción de cada carrera sobre el evento existente.
-7. Verificar todo.
+4. **`[RC] Atleta` y `[RC] Configuración`**: moverlas a ese lunes (solo la
+   fecha) y aplicar los cambios aprobados; en la primera configuración, crearlas
+   allí. La nota Atleta guarda el umbral (con una fila nueva en su historial si
+   cambió) y las marcas personales.
+5. Si se partió de un borrador, eliminarlo.
+6. Crear sesiones de carrera, de fuerza, notas semanales y notas de descanso.
+7. Escribir la descripción de cada carrera sobre el evento existente.
+8. Verificar todo.
 
-Enseñar un resumen de lo creado y de cualquier ajuste. Si el Perfil dice que el
+Enseñar un resumen de lo creado y de cualquier ajuste. Si la Configuración dice que el
 atleta introduce a mano el objetivo semanal en Intervals.icu, darle la lista de
 semanas con sus kilómetros para hacerlo. Fijar como estado interno de la
 conversación la decisión estratégica y la fotografía de datos; las demás skills
-leen siempre el Perfil de la nota, no este estado.
+leen siempre las notas del atleta, no este estado.
 
 ---
 
 Si el atleta quiere dashboard y aún no existe, ofrecer crearlo al terminar con
-`running-actualizar-dashboard` (apartado "Crear el dashboard"). Si ya existe, el
-nuevo Perfil conserva su sección "Dashboard" y no se toca nada más. Si el Perfil
-nuevo cambia la mejor marca (puesto 1) de 42K, 21K, 15K, 10K o 5K, se actualiza
-el Tablero de marcas con `running-actualizar-tablero` (apartado "Actualizar"), si
-la sección "Dashboard" del Perfil tiene la línea "Tablero de marcas". No pide
+`running-actualizar-dashboard` (apartado "Crear el dashboard"); si ya existe, no
+se toca. Si la revisión de marcas cambia la mejor marca (puesto 1) de 42K, 21K,
+15K, 10K o 5K, se actualiza el Tablero de marcas con `running-actualizar-tablero`
+(apartado "Actualizar"), si la sección "Dashboard" de la Configuración tiene la
+línea "Tablero de marcas". No pide
 permiso: no escribe en Intervals.icu.

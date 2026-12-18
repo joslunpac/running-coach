@@ -9,14 +9,14 @@ Marco del trabajo complementario a la carrera. Se organiza en tres niveles:
    ocupado por un patrón.
 3. **Rutina del atleta**: el ejercicio concreto que ocupa cada hueco. **No está en
    este catálogo**: se elige en `/iniciar-plan` según material, experiencia,
-   salud y preferencias, y se registra en el Perfil. Desarrollada entera, con
+   salud y preferencias, y se registra en el Perfil del plan. Desarrollada entera, con
    series y descansos, vive en la nota `[RC] Rutinas de referencia`.
 
 Así, el catálogo sirve para cualquier corredor y cada atleta tiene una rutina
 estable, fácil de ejecutar de memoria, que solo cambia si él lo decide.
 
 Los días, las duraciones, el material y los antecedentes de salud salen siempre
-del Perfil, nunca de este documento.
+del Perfil del plan, nunca de este documento.
 
 **Regla de oro**: el gimnasio existe para sostener la carrera. Ante la duda sobre
 si una sesión de fuerza compromete la calidad, la tirada larga o una carrera, se
@@ -36,12 +36,12 @@ actividad realizada, fuera del cómputo de fuerza.
 | **Tren inferior B** | Menor carga: estabilidad monopodal, cadera en varios planos, empuje de cadera, volumen moderado | 50–80' | `WeightTraining` |
 | **Tren superior** | Empuje, tirón, estabilidad escapular y core | 45–60' | `WeightTraining` |
 
-La duración real es la del Perfil. El nombre de la sesión es su título en el
+La duración real es la del Perfil del plan. El nombre de la sesión es su título en el
 calendario y el que se usa al hablar con el atleta.
 
 ### Colocación en la semana
 
-Los días los fija el Perfil. Estas son las restricciones que deben respetar; si
+Los días los fija el Perfil del plan. Estas son las restricciones que deben respetar; si
 los días pactados no lo permiten, se avisa y se propone la mejor alternativa:
 
 - **Tren inferior A**, preferentemente el día siguiente a la sesión de calidad:
@@ -98,7 +98,7 @@ Rotaciones de tobillo (2×10 por lado y sentido) · dorsiflexión de tobillo con
 pared (2×10 por lado, rodilla a la pared sin despegar el talón) · puente de glúteo
 unilateral (2×10 por pierna, pausa de 1" arriba). Sin saltos ni rebotes.
 
-Es el inicio por defecto de cada sesión. Si el Perfil la descarta, se entra con
+Es el inicio por defecto de cada sesión. Si el Perfil del plan la descarta, se entra con
 una o dos **series de aproximación** del primer ejercicio de fuerza (5
 repeticiones con media carga y 3 con tres cuartos), y la pliometría, si la hay,
 empieza con la primera serie a baja intensidad. Un antecedente que dependa de la
@@ -246,7 +246,7 @@ atleta lo quiere o si un antecedente lo pide (sección 9).
 Algunos formatos cubren varios patrones seguidos sin cambiar de sitio. Son útiles
 porque se memorizan con facilidad. Si el atleta elige uno, ocupa todos los huecos
 que cubre y la sección 4 indica cómo se reparten sus series. Un atleta puede
-traer su propio montaje: se registra en el Perfil con los huecos que cubre y se
+traer su propio montaje: se registra en el Perfil del plan con los huecos que cubre y se
 desarrolla en la nota de rutinas.
 
 **Estación de cuñas (cubre IB + SR + GE en una estación).** Cuatro cuñas de 2–4 cm
@@ -284,7 +284,7 @@ dice y el estímulo pesado de cadera se asegura en otros huecos.
 Cada sesión es una secuencia de huecos. Las series y repeticiones corresponden a
 la fase de Desarrollo; la sección 7 dice cómo cambian en las demás.
 
-**Formato por defecto y formato que fija el Perfil.** Las sesiones tipo usan
+**Formato por defecto y formato que fija el Perfil del plan.** Las sesiones tipo usan
 activación y superseries para ahorrar tiempo. Son el punto de partida, no una
 obligación:
 
@@ -298,10 +298,10 @@ obligación:
   y no hay antecedente que lo impida. El descanso de los básicos sube a 2–3'.
 - **Huecos añadidos por preferencia**: si el atleta pide un patrón que la sesión
   tipo no incluye (por ejemplo, IS o PT), se coloca en la sesión que menos
-  compromete la calidad y la tirada larga, y se registra en el Perfil con su
+  compromete la calidad y la tirada larga, y se registra en el Perfil del plan con su
   motivo.
 
-La duración de la sesión es siempre la del Perfil, y se recalcula si cambia el
+La duración de la sesión es siempre la del Perfil del plan, y se recalcula si cambia el
 formato.
 
 **Montajes compuestos en las sesiones tipo.** Un montaje ocupa los huecos que
@@ -363,9 +363,9 @@ Aporta postura, braceo, equilibrio entre empuje y tirón y salud del hombro.
 
 ### Cómo se elige la rutina del atleta
 
-- **Una opción por hueco**, registrada en el Perfil con su motivo si no es la
+- **Una opción por hueco**, registrada en el Perfil del plan con su motivo si no es la
   evidente. La rutina es estable: no rota por variedad.
-- **Ajustar a la duración del Perfil**: si la suma de minutos no cabe, se aplica
+- **Ajustar a la duración del Perfil del plan**: si la suma de minutos no cabe, se aplica
   el orden de recorte de la sección 6 antes que acortar descansos de los básicos.
 - **Entre A y B**, evitar el mismo ejercicio en dos huecos salvo con carga y
   objetivo claramente distintos.
@@ -375,7 +375,7 @@ Aporta postura, braceo, equilibrio entre empuje y tirón y salud del hombro.
 
 ### Ejercicios extra
 
-Además de la rutina, cada sesión puede tener en el Perfil una lista corta de
+Además de la rutina, cada sesión puede tener en el Perfil del plan una lista corta de
 extras, para que el atleta tenga variedad sin perder la estabilidad de la rutina:
 
 - **Alternativas**: otra opción del mismo patrón que sustituye a un ejercicio de
@@ -386,7 +386,7 @@ extras, para que el atleta tenga variedad sin perder la estabilidad de la rutina
 **Reglas**: nunca en sesiones Reducida o Mínima; nunca en las dos semanas previas
 a la carrera A; nunca en lugar de un básico (bisagra, unilateral de rodilla,
 empuje de cadera) en semanas con carrera corrida a fondo; y no cuentan para la
-progresión de carga. Se registran en el Perfil y se desarrollan en la nota de
+progresión de carga. Se registran en el Perfil del plan y se desarrollan en la nota de
 rutinas.
 
 ---
@@ -431,7 +431,7 @@ La sesión se ajusta **antes de empezar**, no a mitad.
 
 ### Niveles de ejecución
 
-| Nivel | Qué es | Duración respecto a la del Perfil |
+| Nivel | Qué es | Duración respecto a la del Perfil del plan |
 |---|---|---|
 | **Completa** | Rutina íntegra | 100% |
 | **Reducida** | Caen los accesorios; el núcleo, con una serie menos | ~60–65% |
@@ -445,7 +445,7 @@ La sesión se ajusta **antes de empezar**, no a mitad.
 | Semana normal | Completa |
 | Tren inferior B el día siguiente a la tirada larga | Completa; Reducida si las piernas llegan muy cargadas |
 | Tren inferior A el día siguiente a la calidad | Completa; Reducida si la calidad fue muy exigente |
-| Tren inferior A el día siguiente a la tirada larga (si el Perfil lo obliga) | Reducida; Completa solo con buenas sensaciones |
+| Tren inferior A el día siguiente a la tirada larga (si el Perfil del plan lo obliga) | Reducida; Completa solo con buenas sensaciones |
 | Día siguiente a una carrera A | Suprimida |
 | Día siguiente a una carrera B | Mínima o Suprimida, sin progresión |
 | Día siguiente a una carrera C corrida suave | Completa |
@@ -472,7 +472,7 @@ significativa. **Semana de la carrera A**: sin fuerza.
   Mínima. Con fatiga alta no se elimina: baja al rango de adaptación.
 - Un antecedente de salud puede **ascender un hueco a núcleo** (sección 9); entonces
   deja de ser recortable.
-- Si el Perfil descarta la activación, la columna de núcleo se lee sin ella.
+- Si el Perfil del plan descarta la activación, la columna de núcleo se lee sin ella.
 - **Nunca** al recortar: quitar gemelo y sóleo para salvar un accesorio de cadera;
   acortar los descansos de los básicos para que quepa más; convertir una Reducida
   en una Completa comprimida; compensar en la sesión siguiente lo recortado.

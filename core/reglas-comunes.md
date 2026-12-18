@@ -19,7 +19,7 @@ skill dice algo distinto, es una excepción explícita de esa skill.
 | Catálogo de sesiones de carrera | `01-catalogo-sesiones-de-carrera.md` |
 | Catálogo de trabajo complementario | `02-catalogo-trabajo-complementario.md` |
 | Configuraciones por distancia | `03-configuraciones-por-distancia.md` |
-| Plantilla del perfil del atleta | `04-plantilla-perfil-del-atleta.md` |
+| Plantilla de las notas del atleta | `04-plantilla-notas-del-atleta.md` |
 | Referencia — Carga manual | `05-referencia-carga-manual-fuerza-movilidad.md` |
 | Referencia — Nutrición e hidratación | `06-referencia-nutricion-e-hidratacion.md` |
 | Reglas de escritura (por tipo) | `escritura/` (índice en la skill `running-actualizar-sesion`) |
@@ -28,9 +28,10 @@ skill dice algo distinto, es una excepción explícita de esa skill.
 ## Nada por defecto, nada inventado
 
 - Días, sesiones, duraciones, salud, material, ejercicios, objetivo y
-  preferencias del atleta salen del **Perfil del atleta**. Si no constan, se
-  preguntan; nunca se rellenan por suposición.
-- Datos, tiempos, ritmos y condiciones salen del MCP, del Perfil, de la web
+  preferencias del atleta salen de las **notas del atleta**: Perfil del plan,
+  Atleta y Configuración. Si no constan, se preguntan; nunca se rellenan por
+  suposición.
+- Datos, tiempos, ritmos y condiciones salen del MCP, de las notas del atleta, de la web
   oficial de una carrera o del atleta. Lo que no se pueda leer: "no
   disponible", y lo afectado, provisional.
 - No se pregunta lo que ya da el MCP (umbral, zonas, marcas, volumen, carga).
@@ -39,18 +40,22 @@ skill dice algo distinto, es una excepción explícita de esa skill.
 
 ## Fuente de verdad
 
-- Prevalencia: **datos del MCP > Perfil > estado interno de la conversación >
-  información recordada**. Sobre el umbral manda el MCP.
-- Dato que falta: perfil de Intervals.icu → Perfil del atleta → eventos del
+- Prevalencia: **datos del MCP > notas del atleta > estado interno de la
+  conversación > información recordada**. Sobre el umbral manda el MCP.
+- Dato que falta: perfil de Intervals.icu → notas del atleta → eventos del
   calendario → preguntar el mínimo imprescindible.
-- Si una sesión o nota contradice al Perfil, se avisa y se propone corregirla.
-- El Perfil vive en Intervals.icu (formato, localización y mantenimiento en la
-  referencia 04). No hay otro plan del que leer la estructura.
+- Si una sesión o nota contradice al Perfil del plan, se avisa y se propone
+  corregirla.
+- Las notas del atleta viven en Intervals.icu (formato, localización y
+  mantenimiento en la referencia 04). Cada dato está en una sola nota: cuando
+  una skill nombra una sección, se lee de la nota que la contiene. No hay otro
+  plan del que leer la estructura.
 
 ## Leer, proponer, ejecutar
 
 - Leer y proponer no requieren permiso. Crear, modificar, mover o eliminar
-  sesiones, notas, eventos o el Perfil requiere **aprobación explícita**.
+  sesiones, notas, eventos o las notas del atleta requiere **aprobación
+  explícita**.
 - "Vale", "ok", "lo veo bien" o "tiene sentido" no son aprobación: se pide un
   "sí", "adelante" o "regístralo".
 - Toda escritura en Intervals.icu cumple las reglas de escritura
@@ -59,10 +64,13 @@ skill dice algo distinto, es una excepción explícita de esa skill.
 - Excepción: el Dashboard Running publica sin pedir permiso porque no escribe
   en Intervals.icu. Solo lo lanzan su tarea programada o el atleta.
 
-## Datos excluidos
+## Datos de salud
 
-Los datos que el Perfil excluya del análisis (por ejemplo, el sueño) no se leen
-ni se comentan en ninguna skill.
+Los datos de salud disponibles en Intervals.icu (sueño, variabilidad del pulso,
+pulso en reposo, peso, sensaciones y el resto de `get_wellness`) se leen y se
+tienen en cuenta siempre, junto con la carga y la forma: en el análisis, en las
+propuestas, en el estado del atleta y en el dashboard. Ninguno se excluye. Si
+faltan, se sigue con lo que haya.
 
 ## Comunicación
 
@@ -93,8 +101,7 @@ como dato, sin diagnosticar.
 2. Pedir el dato mínimo al atleta, si hace falta.
 3. Seguir con lo fiable y marcar lo demás como provisional.
 
-Si una herramienta falla repetidamente mientras las demás responden, el token
-de Intervals.icu probablemente no tiene permiso para esa área: decir qué falla
-y sugerir regenerarlo con permisos completos. Si el MCP no responde en
-absoluto (ordenador apagado o app de escritorio cerrada, con un MCP local), se
-dice y no se escribe nada.
+Si una herramienta falla repetidamente mientras las demás responden, el
+conector probablemente no tiene permiso para esa área: decir qué falla y
+sugerir revisar sus permisos. Si el MCP no responde en absoluto, se dice y no
+se escribe nada.

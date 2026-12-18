@@ -28,7 +28,7 @@ Son obligatorias en cualquier escritura del proyecto, la haga la skill que la ha
      tiradas, si la zona del atleta abarca más de unos 25–30 s/km, se usa el
      porcentaje que corresponde a su horquilla de rodaje.
   3. **Horquilla explícita** (`5:00/km-5:05/km Pace`): solo para los ritmos
-     **fijados por decisión** en el Perfil (típicamente el ritmo maratón), que no
+     **fijados por decisión** en el Perfil del plan (típicamente el ritmo maratón), que no
      deben moverse aunque cambie el umbral, y para las sesiones que caigan en un
      periodo de congelación si el umbral se hubiese modificado (ver abajo).
   - *Cálculo del porcentaje*: Intervals.icu expresa el porcentaje sobre la
@@ -50,7 +50,7 @@ Son obligatorias en cualquier escritura del proyecto, la haga la skill que la ha
     hay que volver a sincronizarla.
 - **Cuadre semanal**: antes de escribir una semana, la suma de todos los pasos de
   todas las sesiones, más las carreras por su distancia oficial, coincide con el
-  objetivo de esa semana en la estructura del plan del Perfil (regla de cómputo
+  objetivo de esa semana en la estructura del Perfil del plan (regla de cómputo
   en "Configuraciones por distancia"). El ajuste se hace
   en calentamiento y enfriamiento, nunca en los bloques de calidad; si quedan
   absurdos, se redistribuye con otro día. Se repite si se edita cualquier sesión.
@@ -60,7 +60,7 @@ Son obligatorias en cualquier escritura del proyecto, la haga la skill que la ha
 - **Texto**: tono de entrenador personal, cercano y profesional: objetivo de la
   sesión y, si aplica, un consejo concreto (ritmo a vigilar, sensaciones, clima).
   Sin emojis. No menciona la fase (eso va en la nota semanal).
-- **Zapatillas**: solo si el Perfil declara más de un par, la última línea es
+- **Zapatillas**: solo si la nota Atleta declara más de un par, la última línea es
   `Zapatillas: [modelo].`, elegido con el criterio de la sección 7 del catálogo de
   sesiones de carrera. Una frase de motivo solo si la elección no es evidente.
 - **Avituallamiento**: en las sesiones que lo requieran, según la sección

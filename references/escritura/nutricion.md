@@ -6,7 +6,7 @@ Son obligatorias en cualquier escritura del proyecto, la haga la skill que la ha
 ## Nutrición e hidratación
 
 Las cantidades salen de la "Referencia — Nutrición e hidratación en carrera"; los
-productos, la tolerancia y la sudoración, del Perfil. Esta sección solo fija cómo
+productos, la tolerancia y la sudoración, de la nota Atleta. Esta sección solo fija cómo
 se escriben.
 
 **Qué lleva pauta**: lo que marca el apartado "Qué sesiones llevan pauta" de la referencia. Las sesiones de
@@ -16,7 +16,7 @@ carrera A, y las de 45–75 minutos con calor (solo líquido). Las demás no lle
 nada sobre nutrición en el texto.
 
 **Cálculo**: con el método del apartado "De la pauta a los productos" de la referencia. La cantidad por hora
-nunca supera la tolerancia probada del Perfil más un escalón. En la progresión
+nunca supera la tolerancia probada de la nota Atleta más un escalón. En la progresión
 del intestino, el escalón sube solo si el atleta confirmó la sesión anterior sin
 molestias. Las condiciones del día (previsión, si se conoce) ajustan líquido y
 sodio.
@@ -30,7 +30,7 @@ sodio.
   carreras, en qué kilómetro o avituallamiento), con cuánta agua, sales si
   aplican y, si la sesión es un escalón nuevo o un ensayo, una frase que lo diga.
   Si aporta, una frase sobre la comida previa o la recuperación.
-- Productos por su nombre en el Perfil. Sin productos declarados, cantidades en
+- Productos por su nombre en la nota Atleta. Sin productos declarados, cantidades en
   gramos por toma.
 - **Unidades con todas las letras**, como en todo texto libre: "25 gramos",
   "200 mililitros", "300 miligramos de sodio", "en el minuto 40". Nunca `g`,

@@ -18,7 +18,7 @@ Sin datos de ningún atleta: `tests/sin_datos_personales.py` lo comprueba.
 ## Versiones y CHANGELOG
 
 - Versionado semántico: `MAYOR.MENOR.PARCHE`. Parche, correcciones; menor,
-  funciones nuevas compatibles; mayor, cambios que obligan a rehacer el Perfil o
+  funciones nuevas compatibles; mayor, cambios que obligan a rehacer las notas del atleta o
   cambian el uso de las skills.
 - Cada PR añade su línea a la fila "Sin publicar" de `CHANGELOG.md` y **no** toca
   la versión de `.claude-plugin/plugin.json`. Salvo las que solo cambian lo que no
