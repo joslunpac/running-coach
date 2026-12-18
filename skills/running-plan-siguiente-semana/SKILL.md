@@ -27,7 +27,7 @@ ajusta solo lo afectado y se dice qué.
 ## Principios
 
 - **El plan no se rediseña aquí**: ciclos, fases, carrera A y volumen objetivo
-  salen de la estructura del plan del Perfil del plan y no se tocan; solo se generan o
+  salen de la estructura del Perfil del plan y no se tocan; solo se generan o
   ajustan sesiones. Cambiar el objetivo de una semana (por ejemplo, al
   remodelarla por una carrera) se propone con su motivo y, si se aprueba, se
   actualiza también la fila de esa semana en el Perfil del plan. Reestructurar el plan
