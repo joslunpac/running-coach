@@ -32,9 +32,11 @@ prudencia clínica y fallos del MCP. Esta skill es la excepción de solo lectura
   sale del Perfil.
 - **`data.json` nunca pasa por el contexto**: se descarga a disco con
   `read_file` (parámetro `paths`).
-- **Solo lectura sobre Intervals.icu.** Ningún dato de salud, lesiones,
-  molestias, sueño ni peso en el dashboard; ninguna sigla técnica en textos
+- **Solo lectura sobre Intervals.icu.** Ninguna sigla técnica en textos
   visibles; ninguna atribución de fuentes.
+- **Datos de salud** (sueño, variabilidad, pulso en reposo, peso, molestias):
+  en el dashboard solo si el Perfil dice "Datos de salud en el dashboard: sí",
+  y nunca los que el Perfil excluya. Con "no" o sin esa línea, no aparecen.
 - **Ninguna tarea programada se modifica desde esta skill.**
 - **Respuesta final: una línea.**
 

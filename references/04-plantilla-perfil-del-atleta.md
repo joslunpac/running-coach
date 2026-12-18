@@ -266,13 +266,18 @@ pertenecen a un plan: pasan íntegras al Perfil siguiente.
 - **Dashboard**: sí | no
 - **Artefacto**: [identificador del artefacto]
 - **Tareas programadas**: [nombres exactos de las tareas de actualización]
+- **Datos de salud en el dashboard**: sí | no
+- **Hora habitual de salir**: entre semana [franja] · fines de semana [franja] | variable
 - **Tablero de marcas**: [identificador del artefacto]
 ```
 
 La sección "Dashboard" es opcional: con "no" o sin ella, no hay dashboard. Las
 líneas de artefacto y tareas solo existen cuando el dashboard ya está creado; la
 de "Tablero de marcas", cuando existe ese tablero (va aquí aunque no haya
-dashboard).
+dashboard). "Datos de salud en el dashboard" decide si el dashboard muestra
+sueño, variabilidad, pulso en reposo, peso o molestias; sin la línea, no los
+muestra. "Hora habitual de salir" sirve para dar la previsión y la ropa a la
+hora en que se corre.
 
 El Perfil no lleva registro de cambios: su estado actual ya está en sus
 secciones (salud con sus fechas, historial de umbrales, marcas, carreras) y lo

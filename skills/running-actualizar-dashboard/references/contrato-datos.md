@@ -37,7 +37,7 @@ attribution, meta, version, habits, perf
 
 - Todo de la estructura del plan del Perfil. `name`: nombre del plan; `short`:
   versión de menos de 24 caracteres (es el título del dashboard); `goal`: el
-  objetivo del plan en una línea, sin nada de salud.
+  objetivo del plan en una línea.
 - `phase` solo admite Recuperación, Base, Desarrollo o Pico; `type`, los tipos
   de semana de "Configuraciones por distancia".
 - `done`: km de esa semana según `get_training_summary`, un decimal; `null` en
@@ -99,7 +99,7 @@ datos visuales:
 | `pb` | Marca de oro de esa distancia en `records`, o vacío |
 | `segments` | Tramos `{"from", "to", "pace", "note"}` en km, de 0 a la distancia oficial, con los ritmos como los da la descripción |
 | `hrCap` | `{"value", "untilKm", "text"}` o `null` |
-| `planB` | La alternativa de la descripción, sin su motivo de salud ("Si el día no acompaña: …"), o vacío |
+| `planB` | La alternativa de la descripción ("Si el día no acompaña: …"), o vacío; sin su motivo de salud si el dashboard no muestra datos de salud |
 | `fuel` | Tomas `{"km" (0 = antes de la salida), "when", "item", "caf" (true si lleva cafeína), "extra"}` |
 | `carbsPerHour`, `water` | Del campo de carbohidratos y de la pauta |
 | `warmup`, `after` | Calentamiento y recuperador |
@@ -201,8 +201,9 @@ el año a `prevYear`. Nunca se lee entero en el contexto.
 ## Comprobación final
 
 - Las 23 claves, en orden; JSON válido; `version` 2.
-- Ninguna mención a salud, lesiones, molestias, sueño ni peso, tampoco dentro de
-  `planB`, `eve`, `bag` o `detail`.
+- Salud, lesiones, molestias, sueño y peso solo con "Datos de salud en el
+  dashboard: sí" en el Perfil, también dentro de `planB`, `eve`, `bag` o
+  `detail`; nunca los datos que el Perfil excluya.
 - Ninguna sigla técnica en textos.
 - Cada `shoe` de `week` y `raceCards` coincide con un `gear` de `shoes`.
 - Cada carrera de `finished` tiene `time`; ninguna de `races` está en el pasado.

@@ -136,7 +136,7 @@ Cualquier día  ◄────────────  /analizar · /actualiza
 
 ### 🖥️ Dashboard y 🏆 Tablero de marcas
 
-- **Dashboard Running:** se actualiza solo con sus tareas programadas (el horario consta en tu Perfil) o cuando lo pides. Si no hay nada nuevo, no se publica. Si lleva tiempo sin actualizarse, lo indica en rojo. No muestra datos de salud, sueño ni peso.
+- **Dashboard Running:** se actualiza solo con sus tareas programadas (el horario consta en tu Perfil) o cuando lo pides. Si no hay nada nuevo, no se publica. Si lleva tiempo sin actualizarse, lo indica en rojo. Muestra datos de salud (sueño, variabilidad, pulso en reposo, peso) solo si lo activas en tu Perfil.
 - **Tablero de marcas:** tus mejores marcas en maratón, media, 15K, 10K y 5K con dígitos de siete segmentos. Se actualiza cuando `/siguiente-semana`, `/carrera` o `/iniciar-plan` registran una nueva mejor marca, o cuando lo pides. Una marca de los últimos 7 días aparece en amarillo.
 
 Ambos son páginas de Claude: ábrelas en el navegador de tu pantalla y ponlas a pantalla completa.
@@ -235,7 +235,7 @@ Sí. El plugin no contiene datos de nadie: cada corredor tiene su propio Perfil 
 ## 🔐 Privacidad
 
 - Tu Perfil guarda en tu calendario de Intervals.icu datos de **salud, peso, nutrición y preferencias**. Tenlo en cuenta si compartes tu calendario o tu cuenta.
-- El **dashboard** es privado mientras no lo compartas y no muestra datos de salud.
+- El **dashboard** es privado mientras no lo compartas. Si activas los datos de salud en él, cualquiera con su enlace los verá.
 - Con un **MCP local**, tu clave de API de Intervals.icu queda en tu ordenador: no la compartas ni la subas al proyecto.
 
 > [!CAUTION]
