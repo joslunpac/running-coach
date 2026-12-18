@@ -4,11 +4,11 @@
 Cuánto, cuándo y cómo tomar antes, durante y después de las sesiones y carreras.
 Las cantidades se expresan en **nutrientes**: gramos de carbohidratos, mililitros
 de líquido y miligramos de sodio y cafeína. Nunca en unidades de un producto ni de
-una marca. La traducción a productos concretos se hace con lo que el Perfil del
-atleta declara de cada uno (sección 13).
+una marca. La traducción a productos concretos se hace con lo que la nota Atleta
+declara de cada uno (sección 13).
 
 **Cómo se usa**: la pauta de una sesión sale de este documento, de la tolerancia y
-los productos del Perfil y de las condiciones del día. Las reglas para escribirla
+los productos de la nota Atleta y de las condiciones del día. Las reglas para escribirla
 en el calendario están en la skill `running-actualizar-sesion`.
 
 **Límite**: es una referencia deportiva, no una pauta dietética. Con diabetes,
@@ -72,7 +72,7 @@ proyecto nunca pauta restricción calórica, ayunos ni control de peso.
 
 | Paso | Criterio |
 |---|---|
-| Punto de partida | La tolerancia probada del Perfil. Si no consta, 30 g/h |
+| Punto de partida | La tolerancia probada de la nota Atleta. Si no consta, 30 g/h |
 | Escalón | Subir 10–15 g/h |
 | Ritmo de subida | Un escalón cada 1–2 sesiones largas sin molestias |
 | Antelación | 42K: empezar 8–12 semanas antes de la carrera A (mínimo 6). 21K: 4–6 semanas. 5K y 10K: no aplica |
@@ -86,7 +86,7 @@ culpar al producto. Si persisten con dos productos distintos, consultar a un
 profesional.
 
 **Registro**: cuando el atleta confirma una sesión sin molestias con una
-cantidad nueva, esa cantidad pasa a ser su tolerancia probada en el Perfil, con
+cantidad nueva, esa cantidad pasa a ser su tolerancia probada en la nota Atleta, con
 la duración y el tipo de sesión en que se probó.
 
 ---
@@ -164,7 +164,7 @@ y condiciones representativos:
 
 > Tasa de sudor (litros por hora) = (peso antes − peso después + líquido bebido − orina) ÷ horas
 
-Repetirla con calor y con fresco, porque cambia mucho. Registrar en el Perfil el
+Repetirla con calor y con fresco, porque cambia mucho. Registrar en la nota Atleta el
 resultado y las condiciones.
 
 | Situación | Pauta |
@@ -282,7 +282,7 @@ llega en menos de 24 horas.
   sigue a la duración (sección 2), no a la distancia.
 - **Peso**: para las cantidades por kilo (antes, después, cafeína). Se lee de
   Intervals.icu.
-- **Tolerancia digestiva**: la probada en el Perfil limita la pauta.
+- **Tolerancia digestiva**: la probada en la nota Atleta limita la pauta.
 - **Sudoración**: tasa medida y sudor salado ajustan líquidos y sodio.
 - **Intolerancias y dieta**: con intolerancia a la fructosa, productos solo de
   glucosa o maltodextrina y tope de 60 g/h. Con dieta vegetariana o vegana, o sin
@@ -294,7 +294,7 @@ llega en menos de 24 horas.
 
 ## 13. De la pauta a los productos
 
-El Perfil registra cada producto con su contenido por unidad: carbohidratos,
+La nota Atleta registra cada producto con su contenido por unidad: carbohidratos,
 sodio y cafeína. Con eso:
 
 1. **Duración estimada** de la sesión: distancia por ritmo previsto.
@@ -317,7 +317,7 @@ gramos de carbohidratos y 100 mg de sodio: 40 × 1,75 = 70 gramos → 3 geles, e
 los minutos 35, 60 y 85, cada uno con unos 200 mililitros de agua. Sin calor no
 hacen falta sales.
 
-Si el Perfil no tiene productos declarados, la pauta se da en gramos por toma y
+Si la nota Atleta no tiene productos declarados, la pauta se da en gramos por toma y
 se pide al atleta que los declare.
 
 ---
@@ -332,7 +332,7 @@ se pide al atleta que los declare.
 | Carreras A, B y C | Siempre, aunque sea para decir que no hace falta gel |
 | Sesiones a ritmo objetivo y simulacros | La pauta de la carrera A, como ensayo |
 | Trabajo complementario | Ninguna |
-| Tras tirada larga, calidad o carrera | Una frase de recuperación, si el Perfil indica cómo la hace |
+| Tras tirada larga, calidad o carrera | Una frase de recuperación, si la nota Atleta indica cómo la hace |
 
 ---
 
@@ -340,4 +340,4 @@ se pide al atleta que los declare.
 
 Documento ampliable. Las cantidades son rangos de referencia de la literatura de
 nutrición deportiva para deportes de resistencia: la cifra exacta de cada atleta
-sale de su tolerancia y su sudoración, registradas en el Perfil.
+sale de su tolerancia y su sudoración, registradas en la nota Atleta.

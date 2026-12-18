@@ -7,10 +7,10 @@ description: "Usar con \"/analizar\" o al pedir cómo fue un entrenamiento, una 
 
 Diagnóstico de solo lectura de un día, semana o rango: cumplimiento, volumen,
 carga, fatiga y salud, cruzando siempre lo real con lo planificado. No necesita un
-plan activo ni un Perfil, aunque los usa si existen.
+plan activo ni las notas del atleta, aunque las usa si existen.
 
 Aplica `core/reglas-comunes.md` de la raíz del plugin (dos carpetas por encima
-de esta skill): rutas, referencias, aprobación, datos excluidos, lenguaje,
+de esta skill): rutas, referencias, aprobación, datos de salud, lenguaje,
 prudencia clínica y fallos del MCP. Aquí solo va lo propio de esta skill.
 
 ## Principios
@@ -26,13 +26,13 @@ prudencia clínica y fallos del MCP. Aquí solo va lo propio de esta skill.
 - **Nunca un periodo por defecto**: si no lo indica, se pregunta.
 - **Cruce por fecha exacta**, con la única excepción de la sesión movida de día.
 - **El plan se comprueba, no se asume**: cada tramo del rango se contrasta con las
-  fechas de inicio y fin del plan del Perfil que lo cubre antes de hablar de
+  fechas de inicio y fin del Perfil del plan que lo cubre antes de hablar de
   ciclo, fase u objetivo.
 - **Cómputo de carreras**: el de "Configuraciones por distancia". Una semana
   remodelada por una carrera no es incumplimiento si el volumen y el trabajo
   cuadran.
-- **Cada sesión se juzga con el umbral de su fecha**, leído del historial del Perfil
-  de aquel plan, nunca con el de hoy.
+- **Cada sesión se juzga con el umbral de su fecha**, leído del historial de
+  umbrales de la nota Atleta, nunca con el de hoy.
 - **Ninguna sesión se juzga solo por su ritmo medio.** El ritmo se interpreta
   siempre con desnivel, condiciones, zonas, splits, cadencia y sensación.
 
@@ -52,15 +52,16 @@ se evalúa.
 1. **Actividades reales** (`get_training_history`, `days` desde el inicio del rango
    hasta hoy, filtrado por fecha). Es solo un resumen: no trae desnivel, clima,
    splits, zonas ni sensación.
-2. **Salud** (`get_wellness`) y **carga y forma** (`get_fitness`) del rango, sin los
-   campos excluidos.
+2. **Salud** (`get_wellness`) y **carga y forma** (`get_fitness`) del rango.
 3. **Planificado** (`get_events`: sesiones, notas y carreras).
-4. **Perfil que cubre esas fechas**, localizado según la plantilla: el vigente o,
-   para un plan pasado, el archivado de aquel plan, diciéndolo. Nunca un
-   borrador. De su estructura del plan, las filas de las semanas del rango
+4. **Perfil del plan que cubre esas fechas**, localizado según la plantilla
+   (`rc.py nota --fecha`): el vigente o, para un plan pasado, el de aquel plan,
+   diciéndolo. Nunca un borrador. De su estructura del plan, las filas de las semanas del rango
    (número, ciclo, fase, semana de la fase, tipo, kilómetros y carreras). Sin
-   Perfil aplicable, se dice en una línea y se sigue sin suponer estructura.
-5. **Umbral de esas fechas**: la fila del historial del Perfil que las cubre. Si el
+   Perfil del plan aplicable, se dice en una línea y se sigue sin suponer
+   estructura. De la nota Atleta, lo que el análisis necesite (zapatillas,
+   marcas, desnivel habitual).
+5. **Umbral de esas fechas**: la fila del historial de la nota Atleta que las cubre. Si el
    rango cruza un cambio, cada tramo con su referencia. Sin historial, usar el
    umbral actual como aproximación y avisar de que la valoración es orientativa.
    Los pasos planificados por zona o porcentaje se traducen a minutos por
@@ -77,9 +78,9 @@ se evalúa.
 ### Cobertura del plan
 
 - **Dentro de un plan**: semana del plan, ciclo (si hay varios), fase, tipo de
-  semana y objetivo semanal con normalidad, leídos del Perfil.
+  semana y objetivo semanal con normalidad, leídos del Perfil del plan.
 - **Fuera de todo plan** (entre el fin de un plan y el inicio del siguiente, o
-  sin Perfil): solo real frente a lo planificado, sin fase ni objetivo; decirlo.
+  sin Perfil del plan): solo real frente a lo planificado, sin fase ni objetivo; decirlo.
 - **A caballo** entre dos planes o entre plan y fuera de plan: cada tramo con su
   contexto, indicando dónde está el corte.
 
@@ -94,7 +95,7 @@ valoración (Paso 2).
 ### Objetivo semanal
 
 Solo para semanas completas dentro de un plan. Contrastar la fila de esa semana en
-la estructura del plan del Perfil, la suma de sesiones planificadas y la nota
+la estructura del Perfil del plan, la suma de sesiones planificadas y la nota
 semanal; si discrepan, preguntar el objetivo real
 antes de valorar el cumplimiento. Para rangos que no son semanas completas, no se
 fuerza un objetivo.
@@ -121,12 +122,12 @@ Si el rango no tiene ni actividades ni sesiones planificadas, decirlo y terminar
 
 **Contexto de cada sesión relevante**
 
-- **Desnivel**: se compara con el habitual que declare el Perfil para ese tipo de
-  sesión. Dentro de lo habitual, no es una incidencia. Si el Perfil no declara
+- **Desnivel**: se compara con el habitual que declare la nota Atleta para ese tipo de
+  sesión. Dentro de lo habitual, no es una incidencia. Si la nota Atleta no declara
   nada, se da la cifra sin suponer lo esperado. Un kilómetro rápido o lento se
   contrasta con su altura antes de juzgarlo. En calidad importa el desnivel del
   tramo de ritmo; en calentamiento y enfriamiento es esperable. En una tirada larga
-  que el Perfil sitúa en llano, un desnivel apreciable se comenta.
+  que la nota Atleta sitúa en llano, un desnivel apreciable se comenta.
 - **Condiciones**: calor, humedad o viento de cara suben la FC al mismo ritmo. Se
   nombran solo cuando explican algo.
 - **Avituallamiento**: en tiradas largas, sesiones de más de 75 minutos y
@@ -153,7 +154,7 @@ Si el rango no tiene ni actividades ni sesiones planificadas, decirlo y terminar
 Se nombra la señal con su dato. No se propone un ajuste: como mucho, qué conviene
 vigilar o revisar al generar la próxima semana.
 
-**Zapatillas** (solo con más de un par en el Perfil)
+**Zapatillas** (solo con más de un par en la nota Atleta)
 
 Km de cada par en el rango, en el plan y en total, del material de
 Intervals.icu (`get_gear` para el total; `rc.py zapatillas` sobre
@@ -161,14 +162,13 @@ Intervals.icu (`get_gear` para el total; `rc.py zapatillas` sobre
 actividad no tiene material asignado se atribuye a la zapatilla de su sesión
 planificada (línea `Zapatillas:`); lo que no se pueda atribuir, en una fila
 "sin asignar". Aviso de desgaste con los recordatorios del material en
-Intervals.icu; si no tiene, con el umbral del Perfil para ese par o, si no consta, 600–800 km en rodaje y 250–350 km en competición o
-placa: par, km acumulados y cuándo llegará al umbral al ritmo de uso actual. Si no
-constan los km previos al plan, decir que el total real puede ser mayor.
+Intervals.icu; si no tiene, con el umbral de la nota Atleta para ese par o, si no consta, 600–800 km en rodaje y 250–350 km en competición o
+placa: par, km acumulados y cuándo llegará al umbral al ritmo de uso actual.
 
 **Marcas personales** (una línea, solo si hay)
 
 Si alguna actividad del rango entra en el top 3 de su distancia en "Marcas
-personales" del Perfil (método del bloque de la plantilla, con `rc.py marcas`;
+personales" de la nota Atleta (método del bloque de la plantilla, con `rc.py marcas`;
 basta la estimación por kilómetros, sin afinar),
 se menciona con su
 tiempo y su puesto. No se registra: lo propone `/siguiente-semana`.
@@ -178,9 +178,9 @@ tiempo y su puesto. No se registra: lo propone `/siguiente-semana`.
 Carreras sin descripción o con descripción fuera de formato, notas que hacen el
 papel de la descripción de una carrera, sesiones cuya suma no cuadra con el
 objetivo semanal (normalmente pasos por tiempo), días sin sesión ni nota de
-descanso (si el Perfil las quiere), días con sesión que conservan una, o notas
+descanso (si la Configuración las quiere), días con sesión que conservan una, o notas
 semanales cuyas líneas de plan y fase u objetivo no coinciden con su fila del
-Perfil. Remitir a `/actualizar-sesion`.
+Perfil del plan. Remitir a `/actualizar-sesion`.
 
 ## Paso 3 — Salida
 

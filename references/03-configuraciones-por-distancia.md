@@ -4,7 +4,7 @@
 Referencias de criterio experto para **determinar el nivel del atleta**,
 **diseñar y auditar la estructura de un plan** y **repartir el volumen
 semanal**. La estructura concreta de cada plan (fechas, ciclos, fases y
-kilómetros de cada semana) vive en el Perfil del atleta; este documento da los
+kilómetros de cada semana) vive en el Perfil del plan; este documento da los
 rangos con los que se diseña y se audita. Si un plan se aparta de ellos, no se
 corrige en silencio: se señala y decide el atleta.
 
@@ -99,7 +99,7 @@ Intervals.icu muestra en cada sesión.
 ### En las notas semanales
 
 Cada nota semanal repite el plan, la semana, el ciclo (si hay varios), la fase y
-el tipo de su fila del Perfil. Título, cabecera y explicación fija de cada tipo
+el tipo de su fila del Perfil del plan. Título, cabecera y explicación fija de cada tipo
 de semana: `references/escritura/notas.md`, "Nota semanal".
 
 Una misma fase puede repetirse en ciclos distintos: cada aparición se cuenta
@@ -142,7 +142,7 @@ Desarrollo 10, Pico 3.
 | Trabajo dominante | VO2max, velocidad, tolerancia al lactato | Umbral, VO2max, ritmo específico | Umbral, ritmo de media, resistencia específica | Ritmo maratón, umbral, resistencia estructural |
 | Tapering | 7–10 días | 7–10 días | 10–14 días | 2–3 semanas |
 
-El número de sesiones de calidad del atleta es el que registre su Perfil, dentro
+El número de sesiones de calidad del atleta es el que registre su Perfil del plan, dentro
 de estos rangos.
 
 **Tapering de tres semanas**: el grueso de la reducción (orientativamente un
@@ -193,7 +193,7 @@ Esta es la regla de cómputo que usan todas las skills.
 - **Remodelación**: si la carrera aporta más o menos kilómetros que la sesión que
   ocupa su lugar, se remodela solo esa semana (mover la tirada larga, convertir
   el día de la carrera en rodaje o calidad, añadir rodaje antes o después del
-  dorsal, recolocar gimnasio y descansos). La estructura del Perfil no cambia.
+  dorsal, recolocar gimnasio y descansos). La estructura del Perfil del plan no cambia.
 - **Carrera A o B**: modula la semana previa (llegar fresco) y puede modular la
   posterior (recuperar). La semana posterior a una carrera corrida a fondo nunca
   es la de mayor salto de volumen del bloque.
@@ -255,4 +255,4 @@ aprueba el atleta.
    semanas contiguas a las A y B se ajustan (llegar fresco, recuperar).
 5. **Pico y tapering** según la sección 3.
 6. Resultado: una tabla con cada semana del plan, su ciclo, su fase, su tipo y
-   sus kilómetros objetivo, que se registra en el Perfil.
+   sus kilómetros objetivo, que se registra en el Perfil del plan.

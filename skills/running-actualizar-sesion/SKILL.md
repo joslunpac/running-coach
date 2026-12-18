@@ -19,7 +19,7 @@ en curso. La semana que entra sin generar es de `/siguiente-semana`, y las
 actividades ya realizadas no son sesiones: esta skill no las edita.
 
 Aplica `core/reglas-comunes.md` de la raíz del plugin (dos carpetas por encima
-de esta skill): rutas, referencias, aprobación, datos excluidos, lenguaje,
+de esta skill): rutas, referencias, aprobación, datos de salud, lenguaje,
 prudencia clínica y fallos del MCP. Aquí solo va lo propio de esta skill.
 
 ---
@@ -28,8 +28,9 @@ prudencia clínica y fallos del MCP. Aquí solo va lo propio de esta skill.
 
 ## Paso 1 — Leer antes de tocar
 
-1. **Perfil del atleta**, localizado según "Plantilla del perfil del atleta". Sin
-   Perfil, decirlo y proponer `/iniciar-plan`.
+1. **Notas del atleta** (Perfil del plan vigente, Atleta y Configuración),
+   localizadas según la "Plantilla de las notas del atleta". Sin Perfil del plan,
+   decirlo y proponer `/iniciar-plan`.
 2. **Catálogos y referencias**: la rutina base, los niveles de ejecución, la
    modulación y las cantidades de nutrición salen de los documentos, no de la
    memoria.
@@ -68,21 +69,22 @@ Al cambiar una sesión, revisar y proponer actualizar en la misma operación:
 
 - **La nota semanal** de esa semana, si anuncia algo que ya no es cierto.
 - **Otras descripciones** que se refieran a la sesión cambiada.
-- **El Perfil**, si el cambio es permanente (día, duración, material, rutina,
-  salud, nivel de pliometría). Un ajuste de sesiones de una semana no lo toca;
-  si cambia el **objetivo de kilómetros** de una semana, sí: se edita su fila de
-  la estructura del plan en la misma operación que su nota semanal.
+- **La nota del atleta que lo contenga**, si el cambio es permanente (día,
+  duración, rutina y nivel de pliometría en el Perfil del plan; material y salud
+  en la nota Atleta). Un ajuste de sesiones de una semana no toca ninguna; si
+  cambia el **objetivo de kilómetros** de una semana, sí: se edita su fila del
+  Perfil del plan en la misma operación que su nota semanal.
 - **La nota `[RC] Rutinas de referencia`**, si el cambio afecta a las rutinas.
 - **Las notas de descanso** de los días afectados.
 - **La pauta de avituallamiento**, si cambia la duración o el ritmo de la sesión
   y con ello su necesidad (apartado "Qué sesiones llevan pauta" de la referencia de nutrición).
 
-Si cambian los productos o la tolerancia del Perfil, proponer recalcular la pauta
+Si cambian los productos o la tolerancia de la nota Atleta, proponer recalcular la pauta
 de las sesiones y carreras futuras que la lleven, en una sola operación.
 
-El Perfil es la referencia del plan, incluida su estructura (fechas, ciclos,
-fases y objetivo de cada semana). Si una sesión o una nota lo contradice,
-prevalece el Perfil y se avisa.
+El Perfil del plan es la referencia del plan, incluida su estructura (fechas,
+ciclos, fases y objetivo de cada semana). Si una sesión o una nota lo contradice,
+prevalece el Perfil del plan y se avisa.
 
 ## Reordenar una semana por una carrera
 
@@ -100,11 +102,11 @@ que colocarla donde estorbe, y decirlo en la propuesta.
 
 ## Criterio de contenido
 
-- La rutina es la **registrada en el Perfil**, modulada por fase, distancia y
+- La rutina es la **registrada en el Perfil del plan**, modulada por fase, distancia y
   nivel de ejecución según el catálogo. Nunca se copia al calendario.
 - El nivel de ejecución (Completa, Reducida, Mínima, Suprimida) lo decide la
   situación real de la semana; la sesión se registra ya recortada.
-- Las precauciones de salud del Perfil se aplican siempre; algunas ascienden un
+- Las precauciones de salud de la nota Atleta se aplican siempre; algunas ascienden un
   hueco a núcleo.
 - Sin ejercicios nuevos ni progresiones en las dos semanas previas a la carrera A.
 - Ante dolor activo o lesión: no progresar carga y recomendar valoración
@@ -127,7 +129,7 @@ archivo está cada una.
 | Sesiones de fuerza | `escritura/fuerza.md` | una sesión de fuerza o movilidad |
 | Carreras (eventos A, B y C), Estrategia ya escrita | `escritura/carreras.md` | la descripción de una carrera |
 | Nota semanal, Notas de día sin sesión, Nota de rutinas de referencia | `escritura/notas.md` | cualquier nota |
-| Scripts: validar, cuadre, cruce, zapatillas, perfil, marcas, riegel, pauta, ref | `escritura/scripts.md` | la primera vez que se use `rc.py` en la conversación |
+| Scripts: validar, cuadre, cruce, zapatillas, nota, marcas, riegel, pauta, ref | `escritura/scripts.md` | la primera vez que se use `rc.py` en la conversación |
 
 
 ## Principios generales
@@ -222,10 +224,10 @@ escritura, releer con `get_events` y comprobar evento a evento:
   por el párrafo de avituallamiento.
 - **Notas**: título, fecha y texto correctos. En las notas semanales, las líneas
   de plan, semana, fase y tipo, el título y el objetivo coinciden con la
-  cabecera y la fila del Perfil, y el círculo y el `color` del evento son los de
+  cabecera y la fila del Perfil del plan, y el círculo y el `color` del evento son los de
   su fase.
-- **Perfil**: si se editó, la versión y la fecha subieron y las tablas siguen
-  completas.
+- **Notas del atleta**: en cada una que se editó, la versión y la fecha
+  subieron y las tablas siguen completas.
 
 Una respuesta de éxito del MCP no basta: hay al menos dos fallos que devuelven
 éxito sin grabar lo pedido. Si la verificación falla, corregir y verificar de nuevo

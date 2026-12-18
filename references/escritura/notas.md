@@ -13,7 +13,7 @@ texto y se vuelve a enviar si la semana cambia de fase. Ningún otro evento llev
 color de fase.
 
 Título `[nombre corto del plan] · [fase] · Semana [n]`, con el nombre corto de la
-cabecera del Perfil y `n` contado desde el inicio del plan; por ejemplo
+cabecera del Perfil del plan y `n` contado desde el inicio del plan; por ejemplo
 `Maratón Primavera 2027 · Base · Semana 7`.
 Redactada como la escribirían juntos un entrenador y un fisioterapeuta, sin decir
 "el entrenador dice". Habla de la **semana**; si hay carrera, la menciona en una
@@ -34,7 +34,7 @@ cada bloque, separados por una línea en blanco:
 9. `✅ Cumplimiento: [máximo tres líneas: qué se hizo frente a lo planificado, volumen real frente a objetivo y su causa, cómo llega el atleta]` — se **añade** al cerrar la semana, sin tocar los bloques 1–8
 
 Los bloques 1 a 4 y el 6, y el título, copian la cabecera y la fila de esa semana
-en la estructura del plan del Perfil: nombre y nombre corto del plan, número de
+en la estructura del Perfil del plan: nombre y nombre corto del plan, número de
 semana, ciclo, fase, semana de la fase, tipo y objetivo. Las
 fases son siempre Recuperación, Base, Desarrollo o Pico, y los tipos Progresión,
 Descarga, Recuperación, Taper o Carrera (sección 2 de "Configuraciones por
@@ -46,10 +46,10 @@ pida.
 
 ## Notas de día sin sesión
 
-Salvo que el Perfil indique lo contrario, **ningún día del plan activo queda vacío**:
+Salvo que la Configuración indique lo contrario, **ningún día del plan activo queda vacío**:
 todo día sin sesión de carrera, sin fuerza y sin carrera lleva una nota que explica
 por qué y qué conviene hacer. Un día con solo gimnasio sí tiene sesión. Las notas
-semanal, de Perfil y de rutinas no cuentan como sesión.
+semanal, las notas del atleta y la de rutinas no cuentan como sesión.
 
 - Tipo `Note`, fecha exacta, `tags: []`, texto solo en `description_raw`.
 - Título `[RC] Descanso — [motivo breve]`: "tras la tirada larga", "llegar fresco a
@@ -59,8 +59,7 @@ semanal, de Perfil y de rutinas no cuentan como sesión.
   y, si aporta, una indicación práctica.
 - Específica de ese día y esa semana; si es el descanso habitual de la estructura,
   basta una frase.
-- No pauta movilidad como sesión ni actividad que sume carga. No usa datos que el
-  Perfil excluya.
+- No pauta movilidad como sesión ni actividad que sume carga.
 - Con un evento de vacaciones (`HOLIDAY`) o lesión (`INJURED`) ese día, se adapta a
   él; en lesión, nada que cargue la zona y remitir a valoración profesional.
 - **Mantenimiento**: si el día pasa a tener sesión, la nota se elimina en la misma
@@ -70,17 +69,17 @@ semanal, de Perfil y de rutinas no cuentan como sesión.
 ## Nota de rutinas de referencia
 
 `[RC] Rutinas de referencia`, tipo `Note`, en el lunes de inicio del plan, junto al
-Perfil y localizada igual. Solo `description_raw`, `tags: []`. Al ser una nota, no
+Perfil del plan y localizada igual. Solo `description_raw`, `tags: []`. Al ser una nota, no
 llega al reloj y puede llevar listas y guiones.
 
 **Contenido**, en este orden:
 
-1. Cabecera con la versión del Perfil a la que corresponde y la fecha.
-2. Las tres rutinas del atleta —los ejercicios elegidos en su Perfil para cada
+1. Cabecera con la versión del Perfil del plan a la que corresponde y la fecha.
+2. Las tres rutinas del atleta —los ejercicios elegidos en su Perfil del plan para cada
    hueco—, sesión a sesión, con series, repeticiones, RIR, descansos, día y
    duración, y una línea de ejecución por ejercicio.
 3. El montaje de cualquier formato compuesto que use (los montajes compuestos del
-   catálogo o el propio del atleta), tomado del catálogo o del Perfil.
+   catálogo o el propio del atleta), tomado del catálogo o del Perfil del plan.
 4. El nivel de pliometría vigente y sus ejercicios.
 5. Una línea final: la nota no es una sesión y no se envía al reloj.
 

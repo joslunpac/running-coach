@@ -1,0 +1,7 @@
+titulo: [RC] Perfil del plan
+id: 9
+fecha: 2026-06-01
+
+## Objetivo
+
+- **Distancia**: 10K

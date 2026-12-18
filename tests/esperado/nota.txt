@@ -1,4 +1,5 @@
-id: 7
+titulo: [RC] Atleta
+id: 8
 fecha: 2027-01-04
 
 ## Marcas personales

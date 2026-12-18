@@ -294,7 +294,7 @@ def build(D, d):
                     fh.write(f"{e.get('name')} | {e.get('start_date_local')} | {e.get('category')} | {e.get('distance_km')} km | carbs/h {e.get('carbs_per_hour')}\n\n{e.get('description') or ''}")
             P.setdefault("meta", {}).setdefault("cardHash", {})[ds] = hh
 
-    # nota semanal nueva: toca leer el Perfil (modo semanal)
+    # nota semanal nueva: toca leer las notas del atleta (modo semanal)
     note = next((e for e in events if e.get("category") == "NOTE" and (e.get("start_date_local") or "")[:10] == mon.isoformat()
                  and "📅" in (e.get("description") or "")), None)
     wh = _h(note.get("firma") or note.get("description")) if note else None

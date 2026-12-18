@@ -23,17 +23,16 @@ datos tienen más de 26 horas. Diseño en `references/diseno.md`; contrato en
 ## Reglas
 
 Aplica `core/reglas-comunes.md` de la raíz del plugin (dos carpetas por encima
-de esta skill): rutas, referencias, aprobación, datos excluidos, lenguaje,
+de esta skill): rutas, referencias, aprobación, datos de salud, lenguaje,
 prudencia clínica y fallos del MCP. Esta skill es la excepción de solo lectura: publica sin pedir permiso.
 
 - **El script calcula, Claude no.** `$RAIZ/scripts/dashboard.py build` construye el
   parche desde las lecturas guardadas en archivos; Claude solo escribe las
   fichas de carrera (cuando cambia su descripción) y, en modo semanal, lo que
-  sale del Perfil.
+  sale de las notas del atleta.
 - **`data.json` nunca pasa por el contexto**: se descarga a disco con
   `read_file` (parámetro `paths`).
-- **Solo lectura sobre Intervals.icu.** Ningún dato de salud, lesiones,
-  molestias, sueño ni peso en el dashboard; ninguna sigla técnica en textos
+- **Solo lectura sobre Intervals.icu.** Ninguna sigla técnica en textos
   visibles; ninguna atribución de fuentes.
 - **Ninguna tarea programada se modifica desde esta skill.**
 - **Respuesta final: una línea.**
@@ -64,7 +63,7 @@ y sus 40 primeros caracteres. Así no se copia texto que el script no usa.
 | `gear.json` | `get_gear` | `name`, `type`, `retired`, `distance_km`, `activities`, `reminders` (`name`, `limits.distance_km`) |
 | `fitness.json` | `get_fitness` de ayer a hoy | `date`, `ctl`, `atl`, `tsb` |
 | `summary.json` | `get_training_summary` de carrera, del lunes a hoy | `pace_zone_distribution` |
-| `weather.json` | Previsión diaria de AccuWeather (clave en la tarea o en el Perfil) | Solo hoy y mañana, en el formato `weather` del contrato |
+| `weather.json` | Previsión diaria de AccuWeather (clave en la tarea o en la Configuración) | Solo hoy y mañana, en el formato `weather` del contrato |
 
 ## Paso 3 — Construir
 
@@ -74,9 +73,9 @@ y sus 40 primeros caracteres. Así no se copia texto que el script no usa.
 - `fichas_pendientes` → por cada fecha, leer `in/carrera_<fecha>.txt` y
   escribir su ficha en `fichas.json` como `{"raceCardsUpsert": [...]}`, según
   la sección `raceCards` del contrato. Es el único texto que Claude traduce.
-- `semanal: true` (hay nota semanal nueva) → leer del Perfil, con
-  `rc.py perfil --seccion`, solo "Estructura del plan", "Ritmos de
-  referencia", "Marcas personales" y "Zapatillas"; `get_events` RACE de hoy a
+- `semanal: true` (hay nota semanal nueva) → leer de las notas del atleta, con
+  `rc.py nota --seccion`, solo "Estructura del plan", "Ritmos del plan",
+  "Ritmos de referencia", "Marcas personales" y "Zapatillas"; `get_events` RACE de hoy a
   12 meses y `get_athlete_profile`. Escribir `semanal.json` con `set` de
   `plan`, `records`, `shoes`, `races`, `athlete`, `stats` (`thresholdPace`,
   `marathonPace`, `thresholdHr`) y `perf.threshold` (historial de umbrales:
@@ -118,15 +117,15 @@ procesados con un script desde los archivos de las herramientas. Resultado: un
 
 ## Crear el dashboard
 
-Solo a petición del atleta y si su Perfil dice "Dashboard: sí".
+Solo a petición del atleta y si su Configuración dice "Dashboard: sí".
 
 1. Reconstruir hasta tener `data.json`.
 2. `publish_files` sin slug, título "Dashboard Running", icono "chart", con
    `index.html`, `data.json` y las fotos.
-3. Proponer la sección "Dashboard" del Perfil con el identificador; se
+3. Proponer la sección "Dashboard" de la Configuración con el identificador; se
    registra solo con aprobación, según `running-actualizar-sesion`.
 4. Proponer las tareas programadas con la hora que elija el atleta (por
-   defecto, tras su hora habitual de terminar de entrenar), con modelo
+   defecto, una diaria de madrugada para que el panel amanezca al día), con modelo
    económico. En su texto: esta skill, el identificador del artefacto y la
    clave de AccuWeather.
 5. Explicar cómo abrirlo: la URL del artefacto a pantalla completa; la página

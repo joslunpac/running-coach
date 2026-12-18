@@ -6,9 +6,9 @@ Qué tipos de sesión de carrera tienen sentido según la **distancia objetivo**
 fechas, días ni volúmenes.
 
 **Cómo se usa**: el *qué* sale de este catálogo; el *cuándo*, de la estructura
-del plan registrada en el Perfil del atleta; el *cuánto* (volumen, series,
+del plan registrada en el Perfil del plan; el *cuánto* (volumen, series,
 reparto semanal) y el nivel del atleta, del documento "Configuraciones por
-distancia". Si el Perfil declara tipos de sesión que el atleta no quiere hacer,
+distancia". Si la nota Atleta declara tipos de sesión que el atleta no quiere hacer,
 se excluyen de todas las elecciones.
 
 **Calentamiento**: toda sesión va precedida del protocolo de la sección 11 del
@@ -113,7 +113,7 @@ Repertorio del que se eligen las sesiones de cada semana.
 
 Las fases siguen la nomenclatura del documento "Configuraciones por distancia"
 (Recuperación, Base, Desarrollo, Pico). En un plan con varios ciclos, la fase de
-cada semana se lee del Perfil y el trabajo dominante sigue a la distancia de la
+cada semana se lee del Perfil del plan y el trabajo dominante sigue a la distancia de la
 carrera de ese ciclo.
 
 | Fase o tipo de semana | Calidad predominante |
@@ -143,10 +143,10 @@ carrera de ese ciclo.
 
 ## 7. Zapatillas por tipo de sesión
 
-Solo aplica si el Perfil declara **más de un par**. Con un par, o sin datos, no se
+Solo aplica si la nota Atleta declara **más de un par**. Con un par, o sin datos, no se
 asigna zapatilla en ninguna sesión. El trabajo complementario nunca lleva
-zapatilla. **El reparto que el atleta haya fijado en su Perfil manda siempre**;
-este criterio cubre lo que el Perfil no resuelve.
+zapatilla. **El reparto que el atleta haya fijado en su nota Atleta manda siempre**;
+este criterio cubre lo que la nota Atleta no resuelve.
 
 ### Criterio, en este orden
 

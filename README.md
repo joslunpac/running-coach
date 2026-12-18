@@ -99,10 +99,10 @@ La entrevista es larga, pero **solo se hace una vez por plan**. Ten a mano:
 | 🩺 | **Salud** | Lesiones o molestias de los últimos años y cómo están ahora |
 | 🏋️ | **Gimnasio** | Días y duración, material, experiencia con cargas, ejercicios que prefieras evitar |
 | 📐 | **Zonas** | Si mandan las de Intervals.icu o las de tu reloj |
-| 👟 | **Zapatillas** | Modelos y kilómetros aproximados de cada par |
+| 👟 | **Zapatillas** | Qué pares tienes en Intervals.icu y para qué usas cada uno |
 | 🍌 | **Nutrición** | Geles, isotónica, sales o recuperador (con su etiqueta), tolerancia por hora, tasa de sudor e intolerancias |
-| 🌍 | **Entorno** | Dónde entrenas (para el clima) y el terreno habitual |
-| ⚙️ | **Preferencias** | Sesiones que no quieres, datos que no deben usarse (p. ej. el sueño) y unidades |
+| 🌍 | **Entorno** | Dónde entrenas (para el clima), a qué hora sueles salir y el terreno habitual |
+| ⚙️ | **Preferencias** | Sesiones que no quieres y unidades |
 | 🖥️ | **Dashboard** | Si lo quieres y, si te apetece, fotos de tus zapatillas sobre fondo claro |
 
 > [!NOTE]
@@ -136,7 +136,7 @@ Cualquier día  ◄────────────  /analizar · /actualiza
 
 ### 🖥️ Dashboard y 🏆 Tablero de marcas
 
-- **Dashboard Running:** se actualiza solo con sus tareas programadas (el horario consta en tu Perfil) o cuando lo pides. Si no hay nada nuevo, no se publica. Si lleva tiempo sin actualizarse, lo indica en rojo. No muestra datos de salud, sueño ni peso.
+- **Dashboard Running:** se actualiza solo con sus tareas programadas (el horario consta en tu nota de Configuración) o cuando lo pides. Si no hay nada nuevo, no se publica. Si lleva tiempo sin actualizarse, lo indica en rojo. Muestra también tus datos de salud, como el sueño.
 - **Tablero de marcas:** tus mejores marcas en maratón, media, 15K, 10K y 5K con dígitos de siete segmentos. Se actualiza cuando `/siguiente-semana`, `/carrera` o `/iniciar-plan` registran una nueva mejor marca, o cuando lo pides. Una marca de los últimos 7 días aparece en amarillo.
 
 Ambos son páginas de Claude: ábrelas en el navegador de tu pantalla y ponlas a pantalla completa.
@@ -154,14 +154,14 @@ Ambos son páginas de Claude: ábrelas en el navegador de tu pantalla y ponlas a
                       ▼
             ┌──────────────────────┐
             │   📈 Intervals.icu   │  Tus datos, y solo tus datos
-            │   Perfil · notas ·   │
+            │ notas del atleta ·   │
             │   sesiones · carreras│
             └──────────────────────┘
 ```
 
 - 🧩 **El plugin** contiene la metodología, genérica y sin datos de ningún corredor.
 - 🐍 **Los scripts** hacen los cálculos que siempre se resuelven igual: marcas personales, cumplimiento, kilómetros, predicciones, reparto de tomas y datos del dashboard. Claude interpreta; el script calcula.
-- 👤 **Tu Perfil** es una nota en tu calendario de Intervals.icu (`[RC] Perfil del atleta`). Guarda tu plan, tu rutina, tu nutrición, tus marcas y tus preferencias. Como vive en Intervals.icu, **sobrevive entre conversaciones** y no depende de ningún chat.
+- 👤 **Tus notas del atleta** viven en tu calendario de Intervals.icu, cada cosa en la suya: `[RC] Perfil del plan` (uno por plan: objetivo, carreras, estructura y rutina), `[RC] Atleta` (salud, umbral, marcas, zapatillas, nutrición y preferencias) y `[RC] Configuración` (zonas, unidades, clima y dashboard). Las dos últimas acompañan siempre al plan vigente. Como viven en Intervals.icu, **sobreviven entre conversaciones** y no dependen de ningún chat.
 - 📝 **Las notas semanales** son el seguimiento del plan en tu propio calendario.
 
 <details>
@@ -184,7 +184,7 @@ Detalle en [`references/03-configuraciones-por-distancia.md`](references/03-conf
 - **Sesiones de fuerza:** Intervals.icu recalcula la duración de un evento a partir de sus pasos. Por eso cada sesión de fuerza lleva un único paso con la duración. Si la editas a mano, comprueba que el paso sigue ahí.
 - **Cambio de umbral:** los ritmos se escriben relativos al umbral, así que se ajustan solos. Cámbialo **con fecha de vigencia** para no recalcular la carga histórica, y vuelve a sincronizar con el reloj las sesiones ya enviadas.
 - **Ritmos fijos:** solo los decididos expresamente, como el ritmo maratón, van con horquilla explícita.
-- **Avituallamiento:** las sesiones con pauta llevan también los carbohidratos por hora. Si cambias de producto, actualiza el Perfil y pide que se recalculen las sesiones futuras.
+- **Avituallamiento:** las sesiones con pauta llevan también los carbohidratos por hora. Si cambias de producto, actualiza tu nota Atleta y pide que se recalculen las sesiones futuras.
 - **Objetivo semanal:** el MCP no puede escribir el total semanal de Intervals.icu. Si lo quieres ver allí, introdúcelo a mano con la cifra que te da Claude.
 - **Mapa de recorrido:** el MCP no da el trazado GPS. El dashboard muestra los parciales por kilómetro, pero no el mapa.
 - **Estrategia de carrera:** la descripción que prepara `/carrera` es la estrategia vigente. Las demás skills no la reescriben.
@@ -205,7 +205,7 @@ No. Leer y proponer es libre, pero cualquier cambio en Intervals.icu necesita un
 <details>
 <summary><b>¿Pierdo mi plan si borro un chat o el proyecto?</b></summary>
 
-No. Tu Perfil, tus notas semanales y tus sesiones viven en Intervals.icu. Cada plan además guarda su Perfil archivado, así que `/analizar` puede interpretar fechas antiguas con la configuración de entonces.
+No. Tus notas del atleta, tus notas semanales y tus sesiones viven en Intervals.icu. Cada plan conserva su Perfil del plan y la nota Atleta guarda el historial de umbrales, así que `/analizar` puede interpretar fechas antiguas con la configuración de entonces.
 
 </details>
 
@@ -226,7 +226,7 @@ Sí. `/iniciar-plan` admite bloques de base, vuelta a la actividad o mantenimien
 <details>
 <summary><b>¿Sirve para otro corredor?</b></summary>
 
-Sí. El plugin no contiene datos de nadie: cada corredor tiene su propio Perfil en su Intervals.icu. Basta con lanzar `/iniciar-plan`.
+Sí. El plugin no contiene datos de nadie: cada corredor tiene sus propias notas en su Intervals.icu. Basta con lanzar `/iniciar-plan`.
 
 </details>
 
@@ -234,8 +234,8 @@ Sí. El plugin no contiene datos de nadie: cada corredor tiene su propio Perfil 
 
 ## 🔐 Privacidad
 
-- Tu Perfil guarda en tu calendario de Intervals.icu datos de **salud, peso, nutrición y preferencias**. Tenlo en cuenta si compartes tu calendario o tu cuenta.
-- El **dashboard** es privado mientras no lo compartas y no muestra datos de salud.
+- Tus notas guardan en tu calendario de Intervals.icu datos de **salud, peso, nutrición y preferencias**. Tenlo en cuenta si compartes tu calendario o tu cuenta.
+- El **dashboard** es privado mientras no lo compartas. Muestra datos de salud: si lo compartes, quien tenga el enlace los verá.
 - Con un **MCP local**, tu clave de API de Intervals.icu queda en tu ordenador: no la compartas ni la subas al proyecto.
 
 > [!CAUTION]
@@ -261,7 +261,7 @@ Sí. El plugin no contiene datos de nadie: cada corredor tiene su propio Perfil 
 
 | Skill | Comando | Función |
 |---|---|---|
-| `running-plan` | `/iniciar-plan` | Fotografía, entrevista, diseño y auditoría de la estructura, Perfil, rutina y propuesta completa |
+| `running-plan` | `/iniciar-plan` | Fotografía, entrevista, diseño y auditoría de la estructura, notas del atleta, rutina y propuesta completa |
 | `running-plan-siguiente-semana` | `/siguiente-semana` | Cierre de la semana (con marcas nuevas) y propuesta de la siguiente |
 | `running-actualizar-sesion` | `/actualizar-sesion` | Correcciones y migraciones; índice de las reglas de escritura |
 | `running-analizar` | `/analizar` | Análisis de solo lectura |
@@ -276,7 +276,7 @@ Sí. El plugin no contiene datos de nadie: cada corredor tiene su propio Perfil 
 | `01-catalogo-sesiones-de-carrera.md` | Tipos de sesión por distancia, nivel y fase; zapatillas por tipo de sesión |
 | `02-catalogo-trabajo-complementario.md` | Fuerza, pliometría, modulación, salud, material y calentamiento |
 | `03-configuraciones-por-distancia.md` | Niveles, estructura del plan, volúmenes y reparto semanal |
-| `04-plantilla-perfil-del-atleta.md` | Formato, localización y mantenimiento del Perfil |
+| `04-plantilla-notas-del-atleta.md` | Perfil del plan, Atleta y Configuración: formato, localización y mantenimiento |
 | `05-referencia-carga-manual-fuerza-movilidad.md` | Carga manual de fuerza y movilidad |
 | `06-referencia-nutricion-e-hidratacion.md` | Carbohidratos, líquidos, sodio, cafeína y recuperación |
 

@@ -35,9 +35,9 @@ attribution, meta, version, habits, perf
              "plan": 42, "done": 42.1}]}
 ```
 
-- Todo de la estructura del plan del Perfil. `name`: nombre del plan; `short`:
+- Todo de la estructura del Perfil del plan. `name`: nombre del plan; `short`:
   versión de menos de 24 caracteres (es el título del dashboard); `goal`: el
-  objetivo del plan en una línea, sin nada de salud.
+  objetivo del plan en una línea.
 - `phase` solo admite Recuperación, Base, Desarrollo o Pico; `type`, los tipos
   de semana de "Configuraciones por distancia".
 - `done`: km de esa semana según `get_training_summary`, un decimal; `null` en
@@ -67,7 +67,7 @@ nombre tal como está en Intervals.icu y su categoría A, B o C. El atleta renom
 allí lo que quiera ver distinto.
 
 **Distancia de una carrera**, por este orden: la distancia del evento; la de la
-tabla de carreras del Perfil; la de la actividad redondeada a la distancia
+tabla de carreras del Perfil del plan; la de la actividad redondeada a la distancia
 estándar más cercana si está a menos del 3 % (42.2, 21.1, 15, 10, 5); si no, la
 de la actividad con un decimal.
 
@@ -75,7 +75,7 @@ de la actividad con un decimal.
 
 Carreras de hoy a 12 meses, ordenadas por fecha:
 `{"date": "AAAA-MM-DDTHH:MM", "name", "cat", "km", "aim"}`. `aim`: el objetivo en
-menos de 35 caracteres, de la descripción del evento o del Perfil; vacío si no
+menos de 35 caracteres, de la descripción del evento o del Perfil del plan; vacío si no
 hay.
 
 ### `finished` (finalizadas)
@@ -99,7 +99,7 @@ datos visuales:
 | `pb` | Marca de oro de esa distancia en `records`, o vacío |
 | `segments` | Tramos `{"from", "to", "pace", "note"}` en km, de 0 a la distancia oficial, con los ritmos como los da la descripción |
 | `hrCap` | `{"value", "untilKm", "text"}` o `null` |
-| `planB` | La alternativa de la descripción, sin su motivo de salud ("Si el día no acompaña: …"), o vacío |
+| `planB` | La alternativa de la descripción ("Si el día no acompaña: …"), o vacío |
 | `fuel` | Tomas `{"km" (0 = antes de la salida), "when", "item", "caf" (true si lleva cafeína), "extra"}` |
 | `carbsPerHour`, `water` | Del campo de carbohidratos y de la pauta |
 | `warmup`, `after` | Calentamiento y recuperador |
@@ -130,7 +130,7 @@ La carrera más reciente de los últimos 10 días con actividad, o `null`:
 
 ## `records` (medallero)
 
-Sale **solo** de la sección "Marcas personales" del Perfil, que mantienen
+Sale **solo** de la sección "Marcas personales" de la nota Atleta, que mantienen
 `/siguiente-semana` e `/iniciar-plan`. El dashboard no calcula marcas.
 
 ```json
@@ -146,19 +146,18 @@ va vacía (la plantilla muestra "Por estrenar").
 ## `shoes`
 
 Hasta 4 pares no retirados de `get_gear`, primero los de la tabla de zapatillas
-del Perfil en su orden:
+de la nota Atleta en su orden:
 
 | Campo | Fuente |
 |---|---|
 | `gear` | Nombre exacto en Intervals.icu |
 | `name`, `brand`, `short`, `color` | Del nombre: marca, modelo corto (sin la marca ni la línea comercial genérica) y color entre paréntesis |
 | `img` | `img/<archivo>.webp` si hay foto emparejada; vacío si no |
-| `role` | Uso del par en la tabla de zapatillas del Perfil |
+| `role` | Uso del par en la tabla de zapatillas de la nota Atleta |
 | `km`, `runs`, `since` | `get_gear` (`since`: fecha de alta o de la primera salida) |
-| `limit`, `max` | Recordatorios de `get_gear` ("buscar nuevas" y "retiro"); sin recordatorios, los del Perfil |
-| `unknownPrev` | true si el Perfil dice que el par tenía km previos sin registrar |
+| `limit`, `max` | Recordatorios de `get_gear` ("buscar nuevas" y "retiro"); sin recordatorios, los de la nota Atleta |
 
-Un par previsto en el Perfil que aún no existe en Intervals.icu va como
+Un par previsto en "Zapatillas del plan" que aún no existe en Intervals.icu va como
 `{"name", "role", "pending": "texto corto de cuándo se estrena"}`.
 
 ## Actividad y forma
@@ -201,8 +200,6 @@ el año a `prevYear`. Nunca se lee entero en el contexto.
 ## Comprobación final
 
 - Las 23 claves, en orden; JSON válido; `version` 2.
-- Ninguna mención a salud, lesiones, molestias, sueño ni peso, tampoco dentro de
-  `planB`, `eve`, `bag` o `detail`.
 - Ninguna sigla técnica en textos.
 - Cada `shoe` de `week` y `raceCards` coincide con un `gear` de `shoes`.
 - Cada carrera de `finished` tiene `time`; ninguna de `races` está en el pasado.

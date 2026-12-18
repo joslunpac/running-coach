@@ -1,74 +1,64 @@
-# Plantilla del Perfil del atleta
+# Plantilla de las notas del atleta
 
-El **Perfil** es la configuración de Running Coach para un corredor concreto:
-todo lo que las skills no pueden asumir, incluida la **estructura de su plan**
-(fechas, ciclos, fases y kilómetros de cada semana). Este documento es la
-**única referencia** sobre dónde vive, cómo se localiza, qué contiene y cómo se
-mantiene.
+Todo lo que las skills no pueden asumir de un corredor vive en tres notas del
+calendario de Intervals.icu, cada una con lo suyo:
+
+| Nota | Qué guarda | Cuándo cambia |
+|---|---|---|
+| `[RC] Perfil del plan` | El plan: objetivo y carreras, estructura del plan, semana tipo, trabajo complementario y lo que solo vale para ese plan | Una por plan; se queda para siempre en el inicio de su plan |
+| `[RC] Atleta` | La persona: salud, umbral y su historial, marcas, zapatillas, nutrición, disponibilidad y preferencias | Una sola; acompaña al plan vigente |
+| `[RC] Configuración` | Cómo se usa Running Coach: zonas, carga de fuerza, unidades, notas, previsión, dashboard y tablero | Una sola; acompaña al plan vigente |
+
+Cada dato está en **una sola nota**. Las skills leen solo las secciones que
+necesitan, estén en la nota que estén (`rc.py nota --seccion`). Este documento
+es la **única referencia** sobre dónde viven, cómo se localizan, qué contienen y
+cómo se mantienen.
 
 Qué es un plan, un ciclo, una fase y un tipo de semana, y dónde empieza y
 termina cada plan, está en la sección 2 de "Configuraciones por distancia".
 
----
-
-## Dónde vive y cómo se localiza
-
-- **Nota del calendario de Intervals.icu** (categoría `NOTE`), no memoria de la
-  conversación.
-- **Título exacto**: `[RC] Perfil del atleta`.
-- **Fecha**: el lunes de inicio del plan.
-- **Texto**: solo en `description_raw`, con `tags: []`.
-
-Anclarlo al inicio del plan hace que cada plan conserve junto a sí la
-configuración con la que se entrenó. A su lado, en la misma fecha, vive la nota
-`[RC] Rutinas de referencia` (formato en `running-actualizar-sesion`).
-
 Intervals.icu solo guarda datos del atleta. El historial de cambios del marco
 (skills, scripts y documentos) vive en su repositorio, nunca en el calendario.
 
-**Para localizar el Perfil vigente**:
+---
 
-1. `get_events` categoría `NOTE` desde 18 meses atrás hasta 6 meses adelante,
-   buscando el título exacto.
-   Si la salida es demasiado grande y la herramienta la guarda en un archivo,
-   extraer el Perfil (o solo las secciones que hagan falta) con `rc.py perfil`,
-   en lugar de leerlo entero.
-2. Comprobar con su bloque "Estructura del plan" qué fechas cubre (inicio y fin).
-3. Si hoy queda después de su fin, el atleta está **fuera de plan**: el Perfil
-   sigue siendo la referencia de configuración, pero no hay fase ni objetivo
-   semanal hasta crear el plan nuevo con `/iniciar-plan`.
+## Dónde viven y cómo se localizan
 
-**Para una fecha antigua** (`/analizar`): el Perfil cuyo inicio y fin cubren esa
-fecha, sea el vigente o uno archivado.
+- **Notas del calendario** de Intervals.icu (categoría `NOTE`), no memoria de la
+  conversación. Texto solo en `description_raw`, con `tags: []`.
+- **Fecha**: el lunes de inicio del plan. El Perfil del plan y su nota
+  `[RC] Rutinas de referencia` (formato en `running-actualizar-sesion`) se
+  quedan siempre en el inicio de **su** plan. `[RC] Atleta` y
+  `[RC] Configuración` están siempre en el inicio del **último** plan: al crear
+  uno nuevo se mueven a su lunes.
 
-Quién lo usa: `/iniciar-plan` lo crea; `/siguiente-semana` y `/actualizar-sesion`
-lo leen siempre y no funcionan sin él; `/carrera` lo lee y propone cambios menores
-de una carrera (objetivo, tabla de carreras, marcas, tolerancia, avituallamiento
-de la carrera A); `/analizar` lo usa como contexto y puede continuar sin él;
-`/actualizar-dashboard` y `/actualizar-tablero` lo leen para el dashboard y el
-Tablero de marcas, sin escribir nunca en él.
+**Para leerlas**:
+
+1. `get_events` categoría `NOTE` desde 18 meses atrás hasta 6 meses adelante.
+   Si la salida es grande y la herramienta la guarda en un archivo, extraer solo
+   lo necesario con `rc.py nota` (`--seccion` busca la sección en las tres notas;
+   `--secciones` las lista).
+2. **Perfil del plan vigente**: el de fecha más reciente. Comprobar con su
+   "Estructura del plan" qué fechas cubre. Si hoy queda después de su fin, el
+   atleta está **fuera de plan**: no hay fase ni objetivo semanal hasta crear el
+   plan nuevo con `/iniciar-plan`; Atleta y Configuración siguen valiendo.
+3. **Para una fecha antigua** (`/analizar`): el Perfil del plan cuyo inicio y fin
+   cubren esa fecha (`rc.py nota --fecha`). El umbral de entonces, en el
+   historial de umbrales de la nota Atleta.
+
+Quién las usa: `/iniciar-plan` las crea; `/siguiente-semana` y
+`/actualizar-sesion` las leen siempre y no funcionan sin ellas; `/carrera` las lee
+y propone cambios menores de una carrera (objetivo, tabla de carreras, marcas,
+tolerancia, avituallamiento de la carrera A); `/analizar` las usa como contexto y
+puede continuar sin ellas; `/actualizar-dashboard` y `/actualizar-tablero` las
+leen sin escribir nunca en ellas.
 
 ---
 
-## Reglas de formato
-
-El Perfil se lee de un vistazo o no sirve:
-
-- Un dato por línea. Nada de encadenar datos con `·`, comas o guiones.
-- Tablas para la semana tipo, las carreras, la estructura del plan, el historial
-  de umbrales, las marcas personales y la rutina.
-- Listas para inventarios (material, antecedentes, zapatillas, preferencias).
-- Etiqueta en negrita y valor a continuación.
-- Sin abreviaturas que haya que interpretar: "1h30", no "1,5"; "jueves", no "J".
-- Todo dato no confirmado se marca `(no confirmado)` y se pregunta antes de usarlo.
-- Ningún campo se rellena por suposición.
-
----
-
-## Plantilla
+## Plantilla del Perfil del plan
 
 ```
-# [RC] Perfil del atleta
+# [RC] Perfil del plan
 
 **Versión**: 1
 **Actualizado**: AAAA-MM-DD
@@ -76,6 +66,8 @@ El Perfil se lee de un vistazo o no sirve:
 **Nombre corto**: [nombre corto del plan, para el título de las notas semanales]
 **Inicio**: AAAA-MM-DD
 **Fin**: AAAA-MM-DD
+
+Lo que no depende del plan está en las notas [RC] Atleta y [RC] Configuración.
 
 ## Objetivo
 
@@ -118,23 +110,7 @@ El Perfil se lee de un vistazo o no sirve:
 
 - **Notas de la estructura**: [decisiones que expliquen la tabla, p. ej. una semana remodelada por una carrera] | ninguna
 
-## Ritmos de referencia
-
-- **Umbral vigente**: [m:ss] /km
-- **FC de umbral**: [n] ppm
-- **Vigente desde**: AAAA-MM-DD
-- **Origen**: inicio del plan | detectado por el reloj | test o carrera | ajuste manual
-- **Umbral mínimo de recálculo**: 3 s/km
-- **Zonas que mandan**: las de Intervals.icu | las del reloj
-- **Zonas**: se leen siempre de su fuente, no se copian aquí
-
-**Historial de umbrales** (solo crece)
-
-| Vigente desde | Vigente hasta | Ritmo umbral | FC umbral | Origen |
-|---|---|---|---|---|
-| AAAA-MM-DD | vigente | [m:ss] /km | [n] ppm | Inicio del plan |
-
-**Ritmos derivados**
+## Ritmos del plan
 
 | Tipo de sesión | Ritmo con el umbral vigente | Paso en Intervals.icu | Derivación |
 |---|---|---|---|
@@ -149,24 +125,6 @@ El Perfil se lee de un vistazo o no sirve:
 
 - **Ritmos fijados por decisión**: [cuáles y de qué dato salen, y cuándo se revisan]
 - **Congelación**: el umbral no se modifica en Intervals.icu durante el tapering ni en las dos semanas previas a la carrera A
-
-## Marcas personales
-
-Los 3 mejores tiempos de cada distancia, de cualquier actividad de carrera. No
-pertenecen a un plan: pasan íntegras al Perfil siguiente.
-
-| Distancia | Puesto | Tiempo | Ritmo | Fecha | Actividad |
-|---|---|---|---|---|---|
-| 1K | 1 | [m:ss] | [m:ss] /km | AAAA-MM-DD | [nombre en Intervals.icu] |
-| 1K | 2 | ... | ... | ... | ... |
-| 1K | 3 | ... | ... | ... | ... |
-| 5K | 1 | ... | ... | ... | ... |
-| 10K | 1 | ... | ... | ... | ... |
-| 15K | 1 | ... | ... | ... | ... |
-| 21K | 1 | ... | ... | ... | ... |
-| 42K | 1 | ... | ... | ... | ... |
-
-- **Revisadas hasta**: AAAA-MM-DD
 
 ## Estructura semanal
 
@@ -195,7 +153,6 @@ pertenecen a un plan: pasan íntegras al Perfil siguiente.
 - **Separación entre A y B**: [n] días (mínimo 72 h; si no se cumple, se anota como limitación asumida)
 - **Formato de las sesiones**: activación | series de aproximación — superseries | cada ejercicio con su descanso
 - **Rango de los básicos**: el del catálogo por fase | [rango propio, p. ej. 4x6 en Base y 4x5 en Desarrollo]
-- **Carga de fuerza y movilidad**: la introduce el atleta a mano en Intervals.icu, con la "Referencia — Carga manual" | la calcula Intervals.icu
 
 **Rutina elegida** (un ejercicio por hueco del catálogo)
 
@@ -206,7 +163,27 @@ pertenecen a un plan: pasan íntegras al Perfil siguiente.
 
 - **Ejercicios extra**: [por sesión: alternativas (por cuál) y añadidos; detalle en la nota de rutinas] | ninguno
 - **Adaptaciones por salud**: [hueco afectado, cambio y motivo] | ninguna
-- **Material disponible**: [lista]
+
+## Zapatillas del plan
+
+- **Excepciones declaradas**: [carrera o sesión y par elegido, con motivo] | ninguna
+- **Pendiente de estrenar**: [par y sesión de estreno] | omitir si no aplica
+
+## Nutrición del plan
+
+- **Objetivo de tolerancia**: [n] gramos por hora para [carrera] | el de la referencia
+- **Avituallamiento de la carrera A**: [productos de la organización y cada cuántos kilómetros] | no consultado
+```
+
+---
+
+## Plantilla de la nota Atleta
+
+```
+# [RC] Atleta
+
+**Versión**: 1
+**Actualizado**: AAAA-MM-DD
 
 ## Salud
 
@@ -214,24 +191,44 @@ pertenecen a un plan: pasan íntegras al Perfil siguiente.
 - **Estado actual**: ...
 - **Precauciones**: ...
 
-## Disponibilidad y entorno
+## Ritmos de referencia
 
-- **Ubicación habitual**: [ciudad o zona]
-- **Previsión meteorológica**: [lugar] — clave de AccuWeather [número] | sin clave, se busca por la ubicación habitual
-- **Terreno habitual**: [asfalto, trail, cinta]
-- **Desnivel habitual por tipo de sesión**: [p. ej. calidad en llano; rodajes con 50–100 m] | no declarado
-- **Periodos no disponibles**: [fechas y cómo afectan] | ninguno declarado
+- **Umbral vigente**: [m:ss] /km
+- **FC de umbral**: [n] ppm
+- **Vigente desde**: AAAA-MM-DD
+- **Origen**: inicio del plan | detectado por el reloj | test o carrera | ajuste manual
+- **Umbral mínimo de recálculo**: 3 s/km
+
+**Historial de umbrales** (solo crece)
+
+| Vigente desde | Vigente hasta | Ritmo umbral | FC umbral | Origen |
+|---|---|---|---|---|
+| AAAA-MM-DD | vigente | [m:ss] /km | [n] ppm | Inicio del plan |
+
+## Marcas personales
+
+Los 3 mejores tiempos de cada distancia, de cualquier actividad de carrera.
+
+| Distancia | Puesto | Tiempo | Ritmo | Fecha | Actividad |
+|---|---|---|---|---|---|
+| 1K | 1 | [m:ss] | [m:ss] /km | AAAA-MM-DD | [nombre en Intervals.icu] |
+| 1K | 2 | ... | ... | ... | ... |
+| 1K | 3 | ... | ... | ... | ... |
+| 5K | 1 | ... | ... | ... | ... |
+| 10K | 1 | ... | ... | ... | ... |
+| 15K | 1 | ... | ... | ... | ... |
+| 21K | 1 | ... | ... | ... | ... |
+| 42K | 1 | ... | ... | ... | ... |
+
+- **Revisadas hasta**: AAAA-MM-DD
 
 ## Zapatillas
 
 - **Rotación**: un solo par — sin rotación | ver tabla
 
-| Par | Uso asignado | Km previos al plan | Umbral de desgaste |
-|---|---|---|---|
-| [nombre exacto en Intervals.icu] | rodaje y volumen / calidad / competición / carrera objetivo | [km] | [km, o el de referencia] |
-
-- **Excepciones declaradas**: [carrera o sesión y par elegido, con motivo] | ninguna
-- **Pendiente de estrenar**: [par y sesión de estreno] | omitir si no aplica
+| Par | Uso asignado | Umbral de desgaste |
+|---|---|---|
+| [nombre exacto en Intervals.icu] | rodaje y volumen / calidad / competición / carrera objetivo | [km, o el de referencia] |
 
 ## Nutrición e hidratación
 
@@ -242,31 +239,57 @@ pertenecen a un plan: pasan íntegras al Perfil siguiente.
 | [nombre] | gel / isotónica / sales / recuperador / otro | [n] gramos | [n] miligramos | [n] miligramos o ninguna | [sesiones o carreras] |
 
 - **Tolerancia probada**: [n] gramos por hora — en [duración y tipo de sesión] — AAAA-MM-DD | sin probar
-- **Objetivo de tolerancia**: [n] gramos por hora para [carrera] | el de la referencia
 - **Tasa de sudor**: [n] litros por hora — [prueba: peso perdido, distancia o duración, bebido, condiciones] — AAAA-MM-DD | no medida
 - **Sudor salado**: sí | no | no lo sabe
 - **Cafeína**: la usa en [sesiones o carreras] | no la usa | no probada
 - **Recuperación**: [producto o comida] tras [tipo de sesión] | comida habitual
-- **Avituallamiento de la carrera A**: [productos de la organización y cada cuántos kilómetros] | no consultado
 - **Restricciones alimentarias**: [dieta, intolerancias o alergias que afecten a los productos] | ninguna
 - **Preferencias**: [p. ej. prefiere isotónica a geles] | ninguna
 
-## Preferencias del atleta
+## Disponibilidad y entorno
+
+- **Ubicación habitual**: [ciudad o zona]
+- **Hora habitual de salir**: entre semana [franja] · fines de semana [franja] | variable
+- **Terreno habitual**: [asfalto, trail, cinta]
+- **Desnivel habitual por tipo de sesión**: [p. ej. calidad en llano; rodajes con 50–100 m] | no declarado
+- **Periodos no disponibles**: [fechas y cómo afectan] | ninguno declarado
+- **Material disponible**: [lista]
+
+## Preferencias
 
 - **Tipos de sesión a evitar**: [p. ej. cuestas, fartlek] | ninguno
 - **Ejercicios a evitar**: [p. ej. short foot] | ninguno
-- **Datos excluidos del análisis**: [p. ej. sueño, HRV, y motivo] | ninguno
-- **Notas de día sin sesión**: sí | no
-- **Objetivo semanal en Intervals.icu**: lo introduce el atleta a mano | no se usa
 - **Otras**: ...
+```
+
+---
+
+## Plantilla de la nota Configuración
+
+```
+# [RC] Configuración
+
+**Versión**: 1
+**Actualizado**: AAAA-MM-DD
+
+## Entrenamiento
+
+- **Zonas que mandan**: las de Intervals.icu | las del reloj
+- **Carga de fuerza y movilidad**: la introduce el atleta a mano en Intervals.icu, con la "Referencia — Carga manual" | la calcula Intervals.icu
+- **Objetivo semanal en Intervals.icu**: lo introduce el atleta a mano | no se usa
+- **Notas de día sin sesión**: sí | no
 - **Unidades**: km | millas
+
+## Previsión meteorológica
+
+- **Lugar**: [lugar] — clave de AccuWeather [número] | sin clave, se busca por la ubicación habitual
 
 ## Dashboard
 
 - **Dashboard**: sí | no
 - **Artefacto**: [identificador del artefacto]
-- **Tareas programadas**: [nombres exactos de las tareas de actualización]
 - **Tablero de marcas**: [identificador del artefacto]
+- **Tareas programadas**: [nombres exactos y hora de las tareas de actualización]
 ```
 
 La sección "Dashboard" es opcional: con "no" o sin ella, no hay dashboard. Las
@@ -274,7 +297,7 @@ líneas de artefacto y tareas solo existen cuando el dashboard ya está creado; 
 de "Tablero de marcas", cuando existe ese tablero (va aquí aunque no haya
 dashboard).
 
-El Perfil no lleva registro de cambios: su estado actual ya está en sus
+Ninguna nota lleva registro de cambios: su estado actual ya está en sus
 secciones (salud con sus fechas, historial de umbrales, marcas, carreras) y lo
 que pasó cada semana, en las notas semanales.
 
@@ -294,9 +317,9 @@ leerlo.
 - **Cambiar un objetivo semanal** (remodelación por una carrera, ajuste
   aprobado): se edita la fila y la nota semanal en la misma operación. Es un
   cambio menor.
-- **Objetivo semanal en Intervals.icu**: el MCP no puede escribirlo. Si el
-  Perfil dice que el atleta lo introduce a mano, al registrar o cambiar una
-  semana se le recuerda la cifra.
+- **Objetivo semanal en Intervals.icu**: el MCP no puede escribirlo. Si la
+  Configuración dice que el atleta lo introduce a mano, al registrar o cambiar
+  una semana se le recuerda la cifra.
 - **Ciclos**: la tabla solo existe si hay más de uno. Con varios, las tablas de
   fases y semanas indican el ciclo de cada fila.
 - **Columna "Qué persigue"** de las fases: una o dos frases según la función de
@@ -304,7 +327,10 @@ leerlo.
 
 ---
 
-## El bloque "Ritmos de referencia"
+## Los bloques "Ritmos de referencia" y "Ritmos del plan"
+
+El umbral es del atleta ("Ritmos de referencia", en la nota Atleta); la
+traducción a ritmos de cada tipo de sesión, del plan ("Ritmos del plan").
 
 Los pasos de las sesiones se escriben **relativos al umbral**, para que se
 adapten solos cuando el atleta lo cambie en Intervals.icu:
@@ -318,29 +344,28 @@ adapten solos cuando el atleta lo cambie en Intervals.icu:
   carrera A.
 
 Regla completa, cálculo del porcentaje y anchuras en la skill
-`running-actualizar-sesion`. La columna "Ritmo" de la tabla de ritmos derivados
-es la traducción a minutos por kilómetro con el umbral vigente; la columna "Paso"
-es lo que se escribe en el calendario.
+`running-actualizar-sesion`. La columna "Ritmo" de "Ritmos del plan" es la
+traducción a minutos por kilómetro con el umbral vigente; la columna "Paso" es lo
+que se escribe en el calendario.
 
 - **Umbral vigente** es un reflejo, no la verdad. La verdad está en el MCP
   (`get_athlete_profile`); si difieren, gana el MCP y se actúa.
-- **Historial de umbrales** es la memoria del plan: permite que `/analizar`
-  juzgue una sesión antigua con el umbral que había entonces. Cada cambio añade
-  una fila y cierra la anterior con su "Vigente hasta" (el día previo al cambio).
-  Nunca se edita ni se borra una fila cerrada; si hubo un error, se añade otra
-  fila con una nota. Sin huecos ni solapes: si la fecha real no está clara, se
-  pregunta.
-- **Ritmos derivados**: la tabla que relaciona cada tipo de sesión con su paso.
-  *Automática*: su paso es una zona o un porcentaje, así que en el calendario se
-  ajusta solo; en el Perfil se recalcula la columna "Ritmo" en la misma
-  proporción que el umbral. *Fijado por decisión*: sale de un dato concreto
-  (simulacro, carrera de referencia, experiencia) y solo cambia si el atleta lo
-  aprueba; el caso típico es el ritmo maratón.
-- **Zonas que mandan**: se decide en la entrevista inicial. Con "Intervals.icu",
-  el análisis y la planificación usan las zonas de Intervals.icu aunque el reloj
-  muestre otras; con "el reloj", se avisa al atleta de que debe mantener ambas
-  iguales. Las zonas no se copian: duplicarían una fuente de verdad y mentirían
-  en cuanto cambiase el umbral.
+- **Historial de umbrales** es la memoria del atleta: permite que `/analizar`
+  juzgue una sesión antigua, de este plan o de otro, con el umbral que había
+  entonces. Cada cambio añade una fila y cierra la anterior con su "Vigente
+  hasta" (el día previo al cambio). Nunca se edita ni se borra una fila cerrada;
+  si hubo un error, se añade otra fila con una nota. Sin huecos ni solapes: si la
+  fecha real no está clara, se pregunta.
+- **Ritmos del plan**: *Automática*: su paso es una zona o un porcentaje, así que
+  en el calendario se ajusta solo; en la nota se recalcula la columna "Ritmo" en
+  la misma proporción que el umbral. *Fijado por decisión*: sale de un dato
+  concreto (simulacro, carrera de referencia, experiencia) y solo cambia si el
+  atleta lo aprueba; el caso típico es el ritmo maratón.
+- **Zonas que mandan** (Configuración): se decide en la entrevista inicial. Con
+  "Intervals.icu", el análisis y la planificación usan las zonas de Intervals.icu
+  aunque el reloj muestre otras; con "el reloj", se avisa al atleta de que debe
+  mantener ambas iguales. Las zonas no se copian: duplicarían una fuente de
+  verdad y mentirían en cuanto cambiase el umbral.
 
 Conviene que el atleta cambie el umbral en Intervals.icu **con fecha de
 vigencia**, para no recalcular hacia atrás el histórico de carga. Si una sesión ya
@@ -382,8 +407,8 @@ fue una carrera.
 
 **Cuándo se actualizan**:
 
-- `/iniciar-plan` las calcula en la fotografía inicial y las registra en el
-  Perfil nuevo (o las revisa si ya venían del anterior).
+- `/iniciar-plan` las calcula en la fotografía inicial si la nota Atleta no
+  existe, o las revisa desde "Revisadas hasta" si ya existe.
 - `/carrera`, en el informe de una carrera, propone registrar las marcas de esa
   actividad; aprobado, se reordena la tabla, pero **no** se mueve "Revisadas
   hasta".
@@ -396,12 +421,24 @@ fue una carrera.
 
 ---
 
-## El bloque "Nutrición e hidratación"
+## El bloque "Zapatillas"
+
+La nota Atleta guarda cada par en uso con su uso asignado y su umbral de
+desgaste; los km totales se leen siempre de `get_gear`, nunca se copian. Los km
+de un par en un periodo (un plan, una fase, una semana) se calculan filtrando las
+actividades por esas fechas (`rc.py zapatillas --desde --hasta`). Un par
+retirado sale de la tabla. Lo que solo vale para un plan (excepciones y estrenos)
+va en "Zapatillas del plan".
+
+---
+
+## Los bloques de nutrición
 
 Las cantidades (gramos por hora, líquidos, sodio, cafeína, recuperación) están en
-la "Referencia — Nutrición e hidratación en carrera", no en el Perfil. El Perfil
-guarda solo lo que es propio del atleta y con lo que la referencia se convierte
-en una pauta concreta:
+la "Referencia — Nutrición e hidratación en carrera", no en las notas. La nota
+Atleta guarda solo lo que es propio del atleta y con lo que la referencia se
+convierte en una pauta concreta; el Perfil del plan, lo que solo vale para ese
+plan ("Nutrición del plan"):
 
 - **Productos** con su contenido por unidad, leído de la etiqueta. Sin el
   contenido no se puede calcular la pauta: se pregunta o se pide una foto de la
@@ -420,44 +457,35 @@ en una pauta concreta:
 
 ## Mantenimiento
 
-### Cambio menor: se edita la nota vigente
+### Cambio menor: se edita la nota que lo contiene
 
 Lesión nueva o resuelta, cambio de día o duración, material, rutina, objetivo
 revisado, preferencias, umbral, productos de nutrición, tolerancia probada, tasa
-de sudor, marcas personales nuevas, dashboard, objetivo de una semana o
-reestructuración del plan vigente (incluido un cambio de carrera A a mitad de
-plan). Se edita **la misma nota** con `edit_workout`, subiendo `Versión` y la
-fecha de `Actualizado`, siempre con aprobación explícita. Nunca se crea una
-segunda nota. Un ajuste puntual de sesiones que no cambia el objetivo de la
-semana no toca el Perfil.
+de sudor, marcas personales nuevas, configuración, dashboard, objetivo de una
+semana o reestructuración del plan vigente (incluido un cambio de carrera A a
+mitad de plan). Se edita **la nota que contiene la sección** con `edit_workout`,
+subiendo su `Versión` y la fecha de `Actualizado`, siempre con aprobación
+explícita. Nunca se crea una segunda nota. Un ajuste puntual de sesiones que no
+cambia el objetivo de la semana no toca ninguna nota.
 
-Un cambio de umbral supone: cerrar la fila vigente del historial, añadir la nueva,
-actualizar el bloque de umbral y recalcular los ritmos automáticos. Los fijados
-por decisión solo cambian si el atleta lo aprueba.
+Un cambio de umbral supone: cerrar la fila vigente del historial, añadir la nueva
+y actualizar el bloque de umbral (nota Atleta), y recalcular los ritmos
+automáticos de "Ritmos del plan" (Perfil del plan vigente). Los fijados por
+decisión solo cambian si el atleta lo aprueba.
 
-### Plan nuevo: se archiva y se crea
+### Plan nuevo: se crea el Perfil del plan y se mueven las comunes
 
 Al iniciar un plan nuevo con `/iniciar-plan` (tras la carrera A del anterior, o
-tras un parón largo):
+tras un parón largo), todo con aprobación explícita:
 
-1. Preguntar si **archivar** (recomendado) o **eliminar** el Perfil anterior. No
-   decidirlo por el atleta.
-2. **Archivar**: renombrar a `[RC] Perfil archivado — [plan] (AAAA)` en su fecha
-   original, sin tocar el contenido ni el historial. Su nota de rutinas se renombra
-   a `[RC] Rutinas archivadas — [plan] (AAAA)`.
-3. **Eliminar**: borrar ambas notas tras confirmación explícita, advirtiendo de que
-   se pierde el historial de umbrales y el análisis de aquellas fechas perderá su
-   referencia.
-4. Hacerlo **antes** de crear el nuevo, para que nunca coexistan dos notas con el
-   título vigente.
-5. El nuevo Perfil parte del anterior como borrador (no se vuelve a preguntar lo
-   que no cambia), su historial de umbrales empieza con una sola fila, origen
-   "Inicio del plan", y su versión empieza en 1.
-6. **Pasan íntegros al Perfil nuevo**, sin volver a preguntarlos: las marcas
-   personales, la tasa de sudor y el sudor salado, los productos y la tolerancia
-   probada, la carga de fuerza, las zonas que mandan, la previsión
-   meteorológica, las zapatillas que sigan en uso y la sección "Dashboard". Se
-   enseñan al atleta por si algo cambió.
+1. **El Perfil del plan anterior y su nota de rutinas no se tocan**: se quedan en
+   el inicio de su plan, con su contenido, como memoria de aquel plan.
+2. Se crean `[RC] Perfil del plan` y `[RC] Rutinas de referencia` en el lunes de
+   inicio del plan nuevo, con versión 1. El borrador parte del Perfil del plan
+   anterior: no se vuelve a preguntar lo que no cambia.
+3. `[RC] Atleta` y `[RC] Configuración` se **mueven** a ese lunes con
+   `edit_workout` (solo la fecha) y se revisan con el atleta por si algo cambió.
+   Si no existen (primer plan), se crean allí.
 
 ### Borrador de un plan futuro
 
@@ -465,16 +493,17 @@ Un plan puede esbozarse antes de que empiece, por ejemplo durante el anterior:
 
 - Nota `[RC] Borrador de plan — [nombre]`, en el lunes de inicio previsto, con
   las secciones que se conozcan (objetivo, carreras, estructura del plan).
-- No es un Perfil: ninguna skill planifica ni analiza con él.
+- No es un Perfil del plan: ninguna skill planifica ni analiza con él.
 - `/iniciar-plan` lo usa como punto de partida y, al registrar el plan, lo
-  convierte en el Perfil nuevo y elimina el borrador.
+  convierte en el Perfil del plan nuevo y elimina el borrador.
 
 ### Reglas fijas
 
-- Solo una nota puede llamarse `[RC] Perfil del atleta`. Si aparecen dos, se avisa
-  y se pregunta cuál conservar.
-- Las notas archivadas son de solo lectura y no se usan para planificar; solo
-  `/analizar` las consulta para fechas de aquel plan.
-- El Perfil es la referencia del plan; las sesiones y notas del calendario se
-  ajustan a él. Si una sesión o una nota lo contradice, se avisa y se propone
-  corregirla. Sobre el umbral manda el MCP.
+- Un solo Perfil del plan por plan, y una sola nota Atleta y una sola
+  Configuración en todo el calendario. Si aparece una de más, se avisa y se
+  pregunta cuál conservar.
+- Los Perfiles de planes terminados son de solo lectura y no se usan para
+  planificar; solo `/analizar` los consulta para fechas de aquel plan.
+- El Perfil del plan es la referencia del plan; las sesiones y notas del
+  calendario se ajustan a él. Si una sesión o una nota lo contradice, se avisa y
+  se propone corregirla. Sobre el umbral manda el MCP.
