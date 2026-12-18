@@ -105,9 +105,15 @@ datos no disponibles.
 ## Paso 5 — Entrevista
 
 Corta, una pregunta o grupo corto por bloque, esperando respuesta. Antes, enseñar
-lo ya conocido y preguntar si hay algo que corregir. Si existen las notas Atleta
-y Configuración, un Perfil del plan anterior o un borrador, se usan como base: se
-confirma lo que sigue vigente y solo se pregunta lo que cambia.
+lo ya conocido y preguntar si hay algo que corregir.
+
+**Si ya hay datos** (notas Atleta y Configuración, Perfil del plan anterior o
+borrador), cada bloque parte de ellos: se enseña el valor registrado y se
+pregunta si se mantiene, en lugar de preguntarlo desde cero. Por ejemplo: "Sueles
+salir entre semana de 18:00 a 22:00 y el fin de semana sobre las 8:00: ¿lo
+mantenemos?". Lo que el atleta confirma no se vuelve a preguntar; lo que cambia
+se actualiza en su nota. Solo se pregunta en abierto lo que no consta o lo que es
+propio del plan nuevo (objetivo, carreras, estructura semanal, volumen).
 
 1. **Objetivo**: preguntarlo siempre, aunque parezca evidente por la carrera A.
    Si difiere de lo leído, manda el del atleta. Con él se fija el nivel (sección 1
